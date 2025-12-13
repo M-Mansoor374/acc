@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { motion } from 'framer-motion';
 
@@ -75,5 +75,3 @@ QuizSummaryComponent.propTypes = {
 };
 
 export const QuizSummary = memo(QuizSummaryComponent);
-
-

@@ -8,12 +8,32 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Reference color palette
+        dark: {
+          DEFAULT: '#0A0F2D',
+          light: '#0F1A3D',
+        },
+        bright: {
+          DEFAULT: '#1FB6FF',
+          light: '#4FC7FF',
+          dark: '#0D9FD9',
+        },
+        purple: {
+          DEFAULT: '#9638FF',
+          light: '#B366FF',
+          dark: '#7A2ECC',
+        },
+        light: {
+          DEFAULT: '#F5F7FA',
+          dark: '#E8ECF1',
+        },
+        // Keep existing for backward compatibility
         primary: {
-          DEFAULT: '#2563eb',
-          dark: '#1d4ed8',
+          DEFAULT: '#1FB6FF',
+          dark: '#0D9FD9',
         },
         accent: {
-          DEFAULT: '#facc15',
+          DEFAULT: '#9638FF',
         },
       },
       fontFamily: {

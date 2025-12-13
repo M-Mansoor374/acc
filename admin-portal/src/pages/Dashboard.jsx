@@ -18,21 +18,30 @@ import {
   HiInformationCircle,
   HiXCircle,
   HiOutlineUserAdd,
+  HiAcademicCap,
+  HiBadgeCheck,
+  HiFire,
+  HiSparkles,
 } from 'react-icons/hi';
 import Users from './Users';
 import Resources from './Resources';
 import Simulations from './Simulations';
 import Analytics from './Analytics';
 import Announcements from './Announcements';
+import Quizzes from './Quizzes';
+import Medals from './Medals';
+import Settings from './Settings';
 
 const adminNavItems = [
   { id: 'overview', label: 'Overview', icon: HiHome, component: null },
   { id: 'users', label: 'User Management', icon: HiUsers, component: Users },
+  { id: 'quizzes', label: 'Quiz Management', icon: HiAcademicCap, component: Quizzes },
   { id: 'simulations', label: 'Simulation Management', icon: HiLightningBolt, component: Simulations },
   { id: 'resources', label: 'Resource Management', icon: HiBookOpen, component: Resources },
+  { id: 'medals', label: 'Medals & Rewards', icon: HiBadgeCheck, component: Medals },
   { id: 'analytics', label: 'Analytics', icon: HiChartBar, component: Analytics },
   { id: 'announcements', label: 'Announcements', icon: HiSpeakerphone, component: Announcements },
-  { id: 'settings', label: 'Settings', icon: HiCog, component: null },
+  { id: 'settings', label: 'Settings', icon: HiCog, component: Settings },
 ];
 
 const guestNavLinks = [
@@ -226,13 +235,22 @@ const AdminDashboardComponent = () => {
     }
   };
 
-  // Overview stats - replace with actual data
+  // Overview stats - replace with actual data from MongoDB aggregations
   const overviewStats = useMemo(
     () => ({
       totalUsers: 1247,
-      totalSimulations: 12,
+      activeUsersToday: 892,
+      totalQuizzesTaken: 15432,
+      totalSimulationsDone: 8521,
       totalResources: 48,
-      activeUsers: 892,
+      activeStreakUsers: 567,
+      premiumSubscribers: 234,
+      avgXP: 1850,
+      weeklyGrowth: 12.5, // percentage
+      monthlyGrowth: 18.3, // percentage
+      totalQuizzes: 12,
+      totalSimulations: 12,
+      totalMedals: 24,
     }),
     [],
   );
@@ -683,103 +701,105 @@ const AdminDashboardComponent = () => {
                 transition={{ duration: 0.3 }}
                 className="space-y-4 sm:space-y-5 md:space-y-6"
               >
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    whileHover={{ scale: 1.03, y: -4 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="relative bg-white/10 backdrop-blur-xl rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 md:p-5 border border-white/20 overflow-hidden group cursor-pointer"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-indigo-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <div className="relative z-10">
+                {/* Primary Stats Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4">
+                  {[
+                    { label: 'Total Users', value: overviewStats.totalUsers.toLocaleString(), icon: HiUsers, gradient: 'from-blue-500 via-indigo-500 to-purple-500', textGradient: 'from-blue-300 to-indigo-300', bgHover: 'from-blue-500/20 to-indigo-600/20' },
+                    { label: 'Active Today', value: overviewStats.activeUsersToday.toLocaleString(), icon: HiCheckCircle, gradient: 'from-emerald-500 via-teal-500 to-cyan-500', textGradient: 'from-emerald-300 to-teal-300', bgHover: 'from-emerald-500/20 to-teal-600/20' },
+                    { label: 'Quizzes Taken', value: overviewStats.totalQuizzesTaken.toLocaleString(), icon: HiAcademicCap, gradient: 'from-purple-500 via-pink-500 to-rose-500', textGradient: 'from-purple-300 to-pink-300', bgHover: 'from-purple-500/20 to-pink-600/20' },
+                    { label: 'Simulations Done', value: overviewStats.totalSimulationsDone.toLocaleString(), icon: HiLightningBolt, gradient: 'from-amber-500 via-orange-500 to-red-500', textGradient: 'from-amber-300 to-orange-300', bgHover: 'from-amber-500/20 to-orange-600/20' },
+                  ].map((stat, index) => {
+                    const Icon = stat.icon;
+                    return (
                       <motion.div
-                        animate={{ rotate: [0, 10, -10, 0] }}
-                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                        className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-blue-500/50 mb-2 sm:mb-3"
+                        key={stat.label}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 * (index + 1) }}
+                        whileHover={{ scale: 1.03, y: -4 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="relative bg-white/10 backdrop-blur-xl rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 md:p-5 border border-white/20 overflow-hidden group cursor-pointer"
                       >
-                        <HiUsers className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white" />
+                        <div className={`absolute inset-0 bg-gradient-to-br ${stat.bgHover} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+                        <div className="relative z-10">
+                          <motion.div
+                            animate={{ rotate: [0, 10, -10, 0] }}
+                            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }}
+                            className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shadow-lg shadow-purple-500/50 mb-2 sm:mb-3`}
+                          >
+                            <Icon className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white" />
+                          </motion.div>
+                          <p className="text-[10px] sm:text-xs md:text-sm font-medium text-white/70 mb-1 sm:mb-1.5">{stat.label}</p>
+                          <p className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r ${stat.textGradient} bg-clip-text text-transparent leading-tight`}>
+                            {stat.value}
+                          </p>
+                        </div>
                       </motion.div>
-                      <p className="text-[10px] sm:text-xs md:text-sm font-medium text-white/70 mb-1 sm:mb-1.5">Total Users</p>
-                      <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-300 to-indigo-300 bg-clip-text text-transparent leading-tight">
-                        {overviewStats.totalUsers.toLocaleString()}
-                      </p>
-                    </div>
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    whileHover={{ scale: 1.03, y: -4 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="relative bg-white/10 backdrop-blur-xl rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 md:p-5 border border-white/20 overflow-hidden group cursor-pointer"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <div className="relative z-10">
-                      <motion.div
-                        animate={{ rotate: [0, -10, 10, 0] }}
-                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                        className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-rose-500 flex items-center justify-center shadow-lg shadow-purple-500/50 mb-2 sm:mb-3"
-                      >
-                        <HiLightningBolt className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white" />
-                      </motion.div>
-                      <p className="text-[10px] sm:text-xs md:text-sm font-medium text-white/70 mb-1 sm:mb-1.5">Total Simulations</p>
-                      <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent leading-tight">
-                        {overviewStats.totalSimulations}
-                      </p>
-                    </div>
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                    whileHover={{ scale: 1.03, y: -4 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="relative bg-white/10 backdrop-blur-xl rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 md:p-5 border border-white/20 overflow-hidden group cursor-pointer"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-teal-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <div className="relative z-10">
-                      <motion.div
-                        animate={{ rotate: [0, 10, -10, 0] }}
-                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                        className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/50 mb-2 sm:mb-3"
-                      >
-                        <HiBookOpen className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white" />
-                      </motion.div>
-                      <p className="text-[10px] sm:text-xs md:text-sm font-medium text-white/70 mb-1 sm:mb-1.5">Total Resources</p>
-                      <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-emerald-300 to-teal-300 bg-clip-text text-transparent leading-tight">
-                        {overviewStats.totalResources}
-                      </p>
-                    </div>
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 }}
-                    whileHover={{ scale: 1.03, y: -4 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="relative bg-white/10 backdrop-blur-xl rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 md:p-5 border border-white/20 overflow-hidden group cursor-pointer"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-amber-500/20 to-orange-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <div className="relative z-10">
-                      <motion.div
-                        animate={{ rotate: [0, -10, 10, 0] }}
-                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-                        className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 flex items-center justify-center shadow-lg shadow-amber-500/50 mb-2 sm:mb-3"
-                      >
-                        <HiChartBar className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white" />
-                      </motion.div>
-                      <p className="text-[10px] sm:text-xs md:text-sm font-medium text-white/70 mb-1 sm:mb-1.5">Active Users</p>
-                      <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-amber-300 to-orange-300 bg-clip-text text-transparent leading-tight">
-                        {overviewStats.activeUsers.toLocaleString()}
-                      </p>
-                    </div>
-                  </motion.div>
+                    );
+                  })}
                 </div>
+
+                {/* Secondary Stats Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4">
+                  {[
+                    { label: 'Active Streaks', value: overviewStats.activeStreakUsers.toLocaleString(), icon: HiFire, gradient: 'from-orange-500 to-red-500', sublabel: 'users with streak' },
+                    { label: 'Premium Members', value: overviewStats.premiumSubscribers.toLocaleString(), icon: HiBadgeCheck, gradient: 'from-yellow-500 to-amber-500', sublabel: 'active subscribers' },
+                    { label: 'Avg XP Per User', value: overviewStats.avgXP.toLocaleString(), icon: HiSparkles, gradient: 'from-indigo-500 to-purple-500', sublabel: 'average points' },
+                    { label: 'Total Resources', value: overviewStats.totalResources, icon: HiBookOpen, gradient: 'from-cyan-500 to-blue-500', sublabel: 'articles & tools' },
+                  ].map((stat, index) => {
+                    const Icon = stat.icon;
+                    return (
+                      <motion.div
+                        key={stat.label}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.5 + index * 0.08 }}
+                        whileHover={{ scale: 1.03 }}
+                        className="relative bg-white/5 backdrop-blur-lg rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-white/10 overflow-hidden group"
+                      >
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shadow-lg flex-shrink-0`}>
+                            <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-xs sm:text-sm text-white/60 mb-0.5 truncate">{stat.label}</p>
+                            <p className="text-lg sm:text-xl md:text-2xl font-bold text-white leading-tight">{stat.value}</p>
+                            <p className="text-[10px] sm:text-xs text-white/40 truncate">{stat.sublabel}</p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Growth Metrics */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.7 }}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4"
+                >
+                  <div className="relative bg-gradient-to-br from-green-500/10 via-emerald-500/10 to-teal-500/10 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 border border-green-500/20 overflow-hidden">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="text-base sm:text-lg font-bold text-white">Weekly Growth</h3>
+                      <div className="px-2 sm:px-3 py-1 rounded-full bg-green-500/20 border border-green-500/30">
+                        <span className="text-xs sm:text-sm font-bold text-green-300">+{overviewStats.weeklyGrowth}%</span>
+                      </div>
+                    </div>
+                    <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-green-300">↑ {overviewStats.weeklyGrowth}%</p>
+                    <p className="text-xs sm:text-sm text-white/60 mt-2">User growth in the last 7 days</p>
+                  </div>
+                  <div className="relative bg-gradient-to-br from-blue-500/10 via-indigo-500/10 to-purple-500/10 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 border border-blue-500/20 overflow-hidden">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="text-base sm:text-lg font-bold text-white">Monthly Growth</h3>
+                      <div className="px-2 sm:px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30">
+                        <span className="text-xs sm:text-sm font-bold text-blue-300">+{overviewStats.monthlyGrowth}%</span>
+                      </div>
+                    </div>
+                    <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-300">↑ {overviewStats.monthlyGrowth}%</p>
+                    <p className="text-xs sm:text-sm text-white/60 mt-2">User growth in the last 30 days</p>
+                  </div>
+                </motion.div>
 
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}

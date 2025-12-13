@@ -1,13 +1,15 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { HiMenu, HiOutlineMoon, HiOutlineSun, HiOutlineUserCircle, HiX } from 'react-icons/hi';
+import { HiMenu, HiOutlineUserCircle, HiX } from 'react-icons/hi';
 
 const authedNavLinks = [
   { id: 'dashboard', label: 'Dashboard', path: '/dashboard' },
   { id: 'quizzes', label: 'Quizzes', path: '/quiz' },
   { id: 'simulation', label: 'Simulation', path: '/simulation' },
   { id: 'resources', label: 'Resources', path: '/resources' },
+  { id: 'rewards', label: 'Rewards', path: '/rewards' },
+  { id: 'pricing', label: 'Pricing', path: '/pricing' },
   { id: 'friends-group', label: 'Group', path: '/group' },
 ];
 
@@ -17,7 +19,6 @@ const LoginHeaderComponent = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [theme, setTheme] = useState('light');
   const profileMenuRef = useRef(null);
 
   // Check authentication - redirect to login if not authenticated
@@ -36,26 +37,6 @@ const LoginHeaderComponent = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem('acceptopia-theme');
-    if (storedTheme === 'dark') {
-      setTheme('dark');
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, []);
-
-  useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('acceptopia-theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('acceptopia-theme', 'light');
-    }
-  }, [theme]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -78,16 +59,13 @@ const LoginHeaderComponent = () => {
     if (pathname === '/quiz') return 'Quizzes';
     if (pathname === '/simulation') return 'Simulation';
     if (pathname === '/rewards') return 'Rewards';
+    if (pathname === '/pricing') return 'Pricing';
     if (pathname === '/admin/friends-group') return 'Group';
     if (pathname === '/resources') return 'Resources';
     return '';
   };
 
   const activeLink = getActiveLink();
-
-  const handleThemeToggle = useCallback(() => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  }, []);
 
   const handleSignOut = useCallback(() => {
     sessionStorage.removeItem('acceptopia-authenticated');
@@ -188,22 +166,6 @@ const LoginHeaderComponent = () => {
           </div>
 
           <div className="flex flex-none items-center gap-1.5 sm:gap-2 md:gap-3 pl-1 sm:pl-2">
-            {/* Theme Toggle Button - Hidden on mobile, shown from sm+ */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleThemeToggle}
-              className="hidden sm:inline-flex items-center justify-center gap-1 sm:gap-1.5 md:gap-2 rounded-full border border-sky-100/60 bg-white/80 px-2 sm:px-2.5 md:px-3 lg:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-slate-500 shadow-sm shadow-sky-200/60 transition-colors duration-200 hover:bg-white h-8 w-8 sm:h-9 sm:w-9 md:h-auto md:w-auto flex-shrink-0 z-10"
-              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-            >
-              {theme === 'light' ? (
-                <HiOutlineMoon className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:h-4 md:w-4 text-sky-500" />
-              ) : (
-                <HiOutlineSun className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:h-4 md:w-4 text-amber-400" />
-              )}
-              <span className="hidden xl:inline">{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
-            </motion.button>
-
             {/* Profile Button - Hidden on mobile, shown from sm+ */}
             <div className="relative" ref={profileMenuRef}>
               <motion.button

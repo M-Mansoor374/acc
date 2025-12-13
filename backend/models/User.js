@@ -1,61 +1,88 @@
-import mongoose from 'mongoose';
-import bcrypt from 'bcryptjs';
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
 
 const userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, 'Please provide a name'],
+      required: [true, 'Name is required'],
       trim: true,
-      minlength: [2, 'Name must be at least 2 characters long'],
-      maxlength: [50, 'Name cannot exceed 50 characters'],
     },
     email: {
       type: String,
-      required: [true, 'Please provide an email'],
+      required: [true, 'Email is required'],
       unique: true,
       lowercase: true,
       trim: true,
       match: [
         /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
-        'Please provide a valid email address',
+        'Please provide a valid email',
       ],
     },
     password: {
       type: String,
-      required: [true, 'Please provide a password'],
-      minlength: [6, 'Password must be at least 6 characters long'],
-      select: false, // Don't return password by default in queries
+      required: [true, 'Password is required'],
+      minlength: [6, 'Password must be at least 6 characters'],
+      select: false, // Don't return password by default
     },
-    role: {
+    avatar: {
       type: String,
-      enum: ['student', 'teacher', 'admin'],
-      default: 'student',
+      default: null,
     },
-    otp: {
+    provider: {
       type: String,
-      select: false,
+      default: 'local',
+      enum: ['local', 'google', 'github'],
     },
-    otpExpire: {
+    xp: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    streak: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    medals: {
+      type: [String],
+      default: [],
+    },
+    subscription: {
+      type: String,
+      enum: ['free', 'premium'],
+      default: 'free',
+    },
+    stripeCustomerId: {
+      type: String,
+      default: null,
+    },
+    stripeSubscriptionId: {
+      type: String,
+      default: null,
+    },
+    stripePriceId: {
+      type: String,
+      default: null,
+    },
+    subscriptionStatus: {
+      type: String,
+      enum: ['active', 'canceled', 'past_due', 'trialing', 'incomplete', 'incomplete_expired'],
+      default: null,
+    },
+    subscriptionCurrentPeriodEnd: {
       type: Date,
-      select: false,
-    },
-    isEmailVerified: {
-      type: Boolean,
-      default: false,
-    },
-    lastLogin: {
-      type: Date,
+      default: null,
     },
   },
   {
-    timestamps: true, // Automatically adds createdAt and updatedAt
+    timestamps: true,
   }
 );
 
 // Hash password before saving
 userSchema.pre('save', async function (next) {
-  // Only hash the password if it has been modified (or is new)
+  // Only hash if password is modified or new
   if (!this.isModified('password')) {
     return next();
   }
@@ -69,48 +96,11 @@ userSchema.pre('save', async function (next) {
   }
 });
 
-// Method to compare passwords
+// Method to compare password
 userSchema.methods.comparePassword = async function (candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
 
-// Method to generate OTP
-userSchema.methods.generateOTP = function () {
-  const otp = Math.floor(100000 + Math.random() * 900000).toString();
-  this.otp = otp;
-  
-  // Set OTP expiration time (default 10 minutes)
-  const expireMinutes = parseInt(process.env.OTP_EXPIRE_MINUTES) || 10;
-  this.otpExpire = new Date(Date.now() + expireMinutes * 60 * 1000);
-  
-  return otp;
-};
-
-// Method to verify OTP
-userSchema.methods.verifyOTP = function (candidateOTP) {
-  if (!this.otp || !this.otpExpire) {
-    return false;
-  }
-
-  // Check if OTP is expired
-  if (Date.now() > this.otpExpire) {
-    return false;
-  }
-
-  // Check if OTP matches
-  return this.otp === candidateOTP;
-};
-
-// Method to clear OTP
-userSchema.methods.clearOTP = function () {
-  this.otp = undefined;
-  this.otpExpire = undefined;
-};
-
-// Index for faster queries
-userSchema.index({ email: 1 });
-
 const User = mongoose.model('User', userSchema);
 
-export default User;
-
+module.exports = User;

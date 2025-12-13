@@ -1,4 +1,4 @@
-import React, { memo, useRef } from 'react';
+import { memo, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { motion } from 'framer-motion';
 import {
@@ -40,8 +40,8 @@ const ProfileHeroComponent = ({
   };
 
   const availabilityClasses = profile.isAvailable
-    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
-    : 'border-rose-500/40 bg-rose-500/15 text-rose-200';
+    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200 shadow-lg shadow-emerald-500/20'
+    : 'border-rose-500/40 bg-rose-500/15 text-rose-200 shadow-lg shadow-rose-500/20';
 
   return (
     <motion.section
@@ -49,24 +49,24 @@ const ProfileHeroComponent = ({
       initial="hidden"
       animate="visible"
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="relative flex flex-col gap-6 sm:gap-8 md:gap-10 overflow-hidden rounded-2xl sm:rounded-3xl md:rounded-[36px] border border-indigo-500/20 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 p-4 sm:p-6 md:p-8 lg:p-10 shadow-2xl shadow-slate-950/60"
+      className="relative flex flex-col gap-6 sm:gap-8 md:gap-10 overflow-hidden rounded-2xl sm:rounded-3xl md:rounded-[36px] border border-purple/30 bg-gradient-to-br from-dark-light via-dark to-dark-light p-4 sm:p-6 md:p-8 lg:p-10 shadow-2xl shadow-purple/20"
     >
-      <div className="pointer-events-none absolute inset-0 opacity-60">
-        <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-gradient-to-br from-emerald-400/30 via-indigo-500/30 to-purple-400/30 blur-3xl" />
-        <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-gradient-to-br from-sky-400/25 via-indigo-500/25 to-fuchsia-400/25 blur-3xl" />
-        <div className="absolute left-1/3 top-6 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 opacity-50">
+        <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-gradient-to-br from-bright/20 via-purple/20 to-purple/30 blur-3xl" />
+        <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-gradient-to-br from-purple/20 via-bright/20 to-purple/25 blur-3xl" />
+        <div className="absolute left-1/3 top-6 h-40 w-40 rounded-full bg-bright/10 blur-3xl" />
       </div>
 
       <div className="relative flex flex-col gap-6 sm:gap-8 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-col items-center gap-4 sm:gap-5 text-center sm:flex-row sm:text-left">
           <div className="relative flex-shrink-0">
             <motion.div
-              className="relative flex h-24 w-24 sm:h-28 sm:w-28 md:h-32 md:w-32 items-center justify-center rounded-2xl sm:rounded-[24px] md:rounded-[28px] bg-gradient-to-br from-indigo-400 via-purple-500 to-pink-500 p-[2px] sm:p-[3px] shadow-2xl shadow-indigo-900/40"
+              className="relative flex h-24 w-24 sm:h-28 sm:w-28 md:h-32 md:w-32 items-center justify-center rounded-2xl sm:rounded-[24px] md:rounded-[28px] bg-gradient-to-br from-bright via-purple to-purple-light p-[2px] sm:p-[3px] shadow-2xl shadow-purple/40"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.45, ease: 'easeOut' }}
             >
-              <div className="flex h-full w-full items-center justify-center rounded-xl sm:rounded-[20px] md:rounded-[24px] bg-slate-900">
+              <div className="flex h-full w-full items-center justify-center rounded-xl sm:rounded-[20px] md:rounded-[24px] bg-dark">
                 <img
                   src={profile.avatar}
                   alt={`${profile.name} avatar`}
@@ -108,26 +108,26 @@ const ProfileHeroComponent = ({
               <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-[2.4rem] font-bold leading-tight text-white break-words">
                 {profile.name}
               </h1>
-              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] sm:tracking-[0.22em] md:tracking-[0.35em] text-indigo-200">
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] sm:tracking-[0.22em] md:tracking-[0.35em] text-bright">
                 {profile.role}
               </p>
             </div>
-            <p className="max-w-xl break-words text-xs sm:text-sm md:text-base leading-relaxed text-indigo-100">
+            <p className="max-w-xl break-words text-xs sm:text-sm md:text-base leading-relaxed text-light/80">
               {profile.headline}
             </p>
-            <div className="grid w-full grid-cols-3 gap-2 sm:gap-3 rounded-2xl sm:rounded-3xl border border-white/10 bg-white/5 p-2 sm:p-3 text-center text-[10px] sm:text-xs md:text-sm text-indigo-100">
-              <div className="flex flex-col gap-0.5 sm:gap-1 rounded-xl sm:rounded-2xl bg-white/5 p-1.5 sm:p-2">
-                <span className="font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white/70">XP</span>
+            <div className="grid w-full grid-cols-3 gap-2 sm:gap-3 rounded-2xl sm:rounded-3xl border border-purple/20 bg-dark-light/50 p-2 sm:p-3 text-center text-[10px] sm:text-xs md:text-sm backdrop-blur-sm">
+              <div className="flex flex-col gap-0.5 sm:gap-1 rounded-xl sm:rounded-2xl bg-gradient-to-br from-bright/10 to-purple/10 border border-bright/20 p-1.5 sm:p-2">
+                <span className="font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-bright/80">XP</span>
                 <span className="text-base sm:text-lg font-bold text-white">{profile.totalXp ?? 1820}</span>
               </div>
-              <div className="flex flex-col gap-0.5 sm:gap-1 rounded-xl sm:rounded-2xl bg-white/5 p-1.5 sm:p-2">
-                <span className="font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white/70">
+              <div className="flex flex-col gap-0.5 sm:gap-1 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple/10 to-bright/10 border border-purple/20 p-1.5 sm:p-2">
+                <span className="font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-purple/80">
                   Streak
                 </span>
                 <span className="text-base sm:text-lg font-bold text-white">{streakDays}d</span>
               </div>
-              <div className="flex flex-col gap-0.5 sm:gap-1 rounded-xl sm:rounded-2xl bg-white/5 p-1.5 sm:p-2">
-                <span className="font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white/70">
+              <div className="flex flex-col gap-0.5 sm:gap-1 rounded-xl sm:rounded-2xl bg-gradient-to-br from-bright/10 to-purple/10 border border-bright/20 p-1.5 sm:p-2">
+                <span className="font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-bright/80">
                   Medals
                 </span>
                 <span className="text-base sm:text-lg font-bold text-white">{medalCount}</span>
@@ -136,14 +136,14 @@ const ProfileHeroComponent = ({
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:gap-4 text-xs sm:text-sm text-slate-100 lg:max-w-md">
-          <div className="inline-flex items-center gap-2 rounded-xl sm:rounded-2xl border border-white/10 bg-white/5 px-3 sm:px-4 py-1.5 sm:py-2 min-w-0">
-            <HiMail className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-200 flex-shrink-0" />
-            <span className="truncate">{profile.email}</span>
+        <div className="flex flex-col gap-3 sm:gap-4 text-xs sm:text-sm text-light lg:max-w-md">
+          <div className="inline-flex items-center gap-2 rounded-xl sm:rounded-2xl border border-bright/20 bg-bright/10 px-3 sm:px-4 py-1.5 sm:py-2 min-w-0 backdrop-blur-sm">
+            <HiMail className="h-4 w-4 sm:h-5 sm:w-5 text-bright flex-shrink-0" />
+            <span className="truncate text-light">{profile.email}</span>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-xl sm:rounded-2xl border border-white/10 bg-white/5 px-3 sm:px-4 py-1.5 sm:py-2 min-w-0">
-            <HiLocationMarker className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-200 flex-shrink-0" />
-            <span className="truncate">{profile.location}</span>
+          <div className="inline-flex items-center gap-2 rounded-xl sm:rounded-2xl border border-purple/20 bg-purple/10 px-3 sm:px-4 py-1.5 sm:py-2 min-w-0 backdrop-blur-sm">
+            <HiLocationMarker className="h-4 w-4 sm:h-5 sm:w-5 text-purple-light flex-shrink-0" />
+            <span className="truncate text-light">{profile.location}</span>
           </div>
           <span
             className={`inline-flex items-center gap-2 rounded-xl sm:rounded-2xl border px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wide ${availabilityClasses}`}
@@ -154,9 +154,9 @@ const ProfileHeroComponent = ({
             <motion.button
               type="button"
               onClick={onContact}
-              whileHover={{ scale: 1.03 }}
+              whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-white/10 bg-white/10 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-bright/30 bg-bright/20 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-bright/30 hover:border-bright/40 shadow-lg shadow-bright/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-bright focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:w-auto"
             >
               <HiMail className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               Contact
@@ -164,9 +164,9 @@ const ProfileHeroComponent = ({
             <motion.button
               type="button"
               onClick={onCopyProfile}
-              whileHover={{ scale: 1.03 }}
+              whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-indigo-500/30 bg-indigo-500/20 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-indigo-100 transition hover:bg-indigo-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-purple/30 bg-purple/20 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-purple/30 hover:border-purple/40 shadow-lg shadow-purple/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:w-auto"
             >
               <HiOutlineExternalLink className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               Copy Profile
@@ -174,9 +174,9 @@ const ProfileHeroComponent = ({
             <motion.button
               type="button"
               onClick={onToggleAvailability}
-              whileHover={{ scale: 1.03 }}
+              whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-emerald-100 transition hover:bg-emerald-500/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-emerald-100 transition hover:bg-emerald-500/25 hover:border-emerald-500/50 shadow-lg shadow-emerald-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:w-auto"
             >
               <HiUserGroup className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               <span className="whitespace-nowrap">{profile.isAvailable ? 'Pause Availability' : 'Mark Available'}</span>
@@ -184,9 +184,9 @@ const ProfileHeroComponent = ({
             <motion.button
               type="button"
               onClick={onEditProfile}
-              whileHover={{ scale: 1.03 }}
+              whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-white/10 bg-white/10 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-bright/30 bg-gradient-to-r from-bright/20 to-purple/20 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-white transition hover:from-bright/30 hover:to-purple/30 shadow-lg shadow-purple/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:w-auto"
             >
               <HiPencil className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               Edit Profile
@@ -200,23 +200,23 @@ const ProfileHeroComponent = ({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.15 }}
-          className="rounded-2xl sm:rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 via-white/5 to-transparent p-4 sm:p-5 text-xs sm:text-sm text-slate-100 shadow-lg shadow-indigo-900/40"
+          className="rounded-2xl sm:rounded-3xl border border-purple/20 bg-gradient-to-br from-dark-light/80 via-dark-light/60 to-dark-light/40 p-4 sm:p-5 text-xs sm:text-sm text-light shadow-lg shadow-purple/10 backdrop-blur-sm"
         >
-          <h2 className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-indigo-100">Bio</h2>
-          <p className="mt-2 sm:mt-3 leading-relaxed text-slate-200 text-xs sm:text-sm">{profile.bio}</p>
-          <div className="mt-4 sm:mt-6 grid gap-3 sm:gap-4 rounded-xl sm:rounded-2xl bg-slate-900/60 p-3 sm:p-4 sm:grid-cols-2">
+          <h2 className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-bright">Bio</h2>
+          <p className="mt-2 sm:mt-3 leading-relaxed text-light/90 text-xs sm:text-sm">{profile.bio}</p>
+          <div className="mt-4 sm:mt-6 grid gap-3 sm:gap-4 rounded-xl sm:rounded-2xl bg-dark/60 border border-purple/10 p-3 sm:p-4 sm:grid-cols-2">
             <div>
               <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-white/60">
                 Journey Progress
               </p>
               <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold text-white">{xpPercent}%</p>
-              <p className="text-[10px] sm:text-xs text-indigo-100/80">
+              <p className="text-[10px] sm:text-xs text-bright/80">
                 {profile.totalXp ?? 1820} / {profile.nextLevelXp ?? 2500} XP
               </p>
             </div>
             <div className="flex items-center justify-start sm:justify-end">
               <motion.div
-                className="relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-slate-900 outline outline-2 outline-offset-2 sm:outline-offset-4 outline-white/10"
+                className="relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-dark outline outline-2 outline-offset-2 sm:outline-offset-4 outline-purple/20"
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.2 }}
@@ -243,9 +243,9 @@ const ProfileHeroComponent = ({
                   />
                   <defs>
                     <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#6366f1" />
-                      <stop offset="50%" stopColor="#a855f7" />
-                      <stop offset="100%" stopColor="#ec4899" />
+                      <stop offset="0%" stopColor="#1FB6FF" />
+                      <stop offset="50%" stopColor="#9638FF" />
+                      <stop offset="100%" stopColor="#B366FF" />
                     </linearGradient>
                   </defs>
                 </svg>
@@ -259,18 +259,18 @@ const ProfileHeroComponent = ({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.25 }}
-          className="rounded-2xl sm:rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-5 text-xs sm:text-sm text-slate-100 shadow-lg shadow-indigo-900/40"
+          className="rounded-2xl sm:rounded-3xl border border-purple/20 bg-gradient-to-br from-dark-light/80 via-dark-light/60 to-dark-light/40 p-4 sm:p-5 text-xs sm:text-sm text-light shadow-lg shadow-purple/10 backdrop-blur-sm"
         >
-          <h2 className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-indigo-100">
+          <h2 className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-bright">
             Focus Areas
           </h2>
           <div className="mt-3 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2">
             {profile.focusAreas.map((area) => (
               <span
                 key={area}
-                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-slate-950/60 px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-medium uppercase tracking-wide text-slate-100 shadow-inner shadow-indigo-900/40"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-dark border border-purple/30 px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-medium uppercase tracking-wide text-light shadow-lg shadow-purple/20"
               >
-                <span className="inline-block h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500" />
+                <span className="inline-block h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-gradient-to-r from-bright via-purple to-purple-light" />
                 {area}
               </span>
             ))}
@@ -308,5 +308,3 @@ ProfileHeroComponent.propTypes = {
 };
 
 export const ProfileHero = memo(ProfileHeroComponent);
-
-

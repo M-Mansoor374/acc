@@ -5,6 +5,7 @@ import { ProfileHero } from '../../components/profile/ProfileHero';
 import { ProfileForm } from '../../components/profile/ProfileForm';
 import { GamificationSummary } from '../../components/profile/GamificationSummary';
 import { motion, AnimatePresence } from 'framer-motion';
+import { getMyProfile, updateProfile } from '../../services/api';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -145,8 +146,32 @@ const ProfilePageComponent = () => {
     setSaveStatus('Changes reverted.');
   }, [profile]);
 
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await getMyProfile();
+        if (response && response.data) {
+          const apiProfile = response.data;
+          setProfile((prev) => ({
+            ...prev,
+            bio: apiProfile.bio ?? prev.bio,
+          }));
+          setFormState((prev) => ({
+            ...prev,
+            bio: apiProfile.bio ?? prev.bio,
+          }));
+        }
+      } catch (error) {
+        // If profile doesn't exist yet or user is not authenticated, fail silently
+        console.error('Failed to load profile from API:', error);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
   const handleSubmit = useCallback(
-    (event) => {
+    async (event) => {
       event.preventDefault();
       setIsSubmitting(true);
       const validation = validate();
@@ -173,8 +198,18 @@ const ProfilePageComponent = () => {
         ...updatedProfile,
         focusAreasInput: focusAreasArray.join(', '),
       });
-      setSaveStatus('Profile updated successfully.');
-      setIsSubmitting(false);
+
+      try {
+        await updateProfile({
+          bio: updatedProfile.bio,
+        });
+        setSaveStatus('Profile updated successfully.');
+      } catch (error) {
+        console.error('Failed to save profile to API:', error);
+        setSaveStatus('Failed to save profile. Please try again.');
+      } finally {
+        setIsSubmitting(false);
+      }
     },
     [formState, profile, validate],
   );
@@ -230,7 +265,7 @@ const ProfilePageComponent = () => {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
+    <div className="flex min-h-screen flex-col bg-dark bg-gradient-to-br from-dark via-dark-light to-dark-light">
       <UserHeader />
       <main className="flex flex-1 flex-col gap-6 sm:gap-8 md:gap-10 px-3 sm:px-4 md:px-6 py-6 sm:py-8 md:py-12">
         <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8 md:gap-10">
@@ -271,7 +306,7 @@ const ProfilePageComponent = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
               transition={{ duration: 0.3 }}
-              className="w-[85%] sm:w-auto sm:max-w-sm rounded-lg sm:rounded-xl md:rounded-2xl border border-indigo-400/40 bg-indigo-500/20 px-3 sm:px-4 md:px-5 py-2.5 sm:py-2.5 md:py-3 text-center text-[11px] sm:text-xs md:text-sm font-semibold text-indigo-100 shadow-lg shadow-indigo-900/50 backdrop-blur-md"
+              className="w-[85%] sm:w-auto sm:max-w-sm rounded-lg sm:rounded-xl md:rounded-2xl border border-bright/40 bg-bright/20 px-3 sm:px-4 md:px-5 py-2.5 sm:py-2.5 md:py-3 text-center text-[11px] sm:text-xs md:text-sm font-semibold text-bright shadow-lg shadow-bright/30 backdrop-blur-md"
               style={{ 
                 maxWidth: '220px',
                 wordWrap: 'break-word',

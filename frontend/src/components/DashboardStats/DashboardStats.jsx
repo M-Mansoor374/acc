@@ -1,26 +1,12 @@
-import React, { memo } from 'react';
+import { memo, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import StatCard from './StatCard';
 
-const DashboardStats = memo(() => {
-  // Placeholder values as specified
-  const stats = {
-    xp: {
-      value: 1200,
-      current: 1200,
-      max: 2000, // Next level threshold
-      progress: 60, // (1200 / 2000) * 100
-    },
-    streak: {
-      value: 7,
-      label: 'days',
-    },
-    medals: {
-      value: 3,
-    },
-  };
-
-  const xpProgress = Math.min((stats.xp.current / stats.xp.max) * 100, 100);
+const DashboardStats = memo(({ xp = 0, streak = 0, medals = 0, nextLevelXP = 100 }) => {
+  const xpProgress = useMemo(() => {
+    if (!nextLevelXP || nextLevelXP === 0) return 0;
+    return Math.min((xp / nextLevelXP) * 100, 100);
+  }, [xp, nextLevelXP]);
 
   return (
     <section className="w-full">
@@ -28,10 +14,10 @@ const DashboardStats = memo(() => {
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5 }}
-        className="text-xl sm:text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3"
+        className="text-xl sm:text-2xl font-bold text-light mb-6 flex items-center gap-3"
       >
-        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
-          <span className="text-white text-lg">📊</span>
+        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-bright to-purple flex items-center justify-center shadow-lg">
+          <span className="text-light text-lg">📊</span>
         </div>
         <span>Your Progress Overview</span>
       </motion.h2>
@@ -44,7 +30,7 @@ const DashboardStats = memo(() => {
               ⭐
             </span>
           }
-          value={stats.xp.value.toLocaleString()}
+          value={xp.toLocaleString()}
           label="XP Points"
           progress={xpProgress}
           delay={0.1}
@@ -57,7 +43,7 @@ const DashboardStats = memo(() => {
               🔥
             </span>
           }
-          value={`${stats.streak.value} ${stats.streak.label}`}
+          value={`${streak} ${streak === 1 ? 'day' : 'days'}`}
           label="Daily Streak"
           delay={0.2}
         />
@@ -69,7 +55,7 @@ const DashboardStats = memo(() => {
               🏅
             </span>
           }
-          value={stats.medals.value}
+          value={medals}
           label="Medals Earned"
           delay={0.3}
         />

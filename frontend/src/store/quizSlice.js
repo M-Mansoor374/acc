@@ -1,17 +1,40 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { createSelector } from 'reselect';
-import { quizQuestions } from '../data/quizQuestions';
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
 export const fetchQuizQuestions = createAsyncThunk(
   'quiz/fetchQuizQuestions',
   async (_, { rejectWithValue }) => {
     try {
-      const sortedQuestions = [...quizQuestions].sort((a, b) => a.order - b.order);
+      const response = await fetch(`${API_BASE_URL}/api/quiz/questions`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || `Failed to fetch quiz questions: ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      if (!data.success || !data.data || data.data.length === 0) {
+        return rejectWithValue(data.message || 'No quiz questions available.');
+      }
+
+      // Sort questions by order
+      const sortedQuestions = [...data.data].sort((a, b) => a.order - b.order);
+      
       if (sortedQuestions.length === 0) {
         return rejectWithValue('No quiz questions available.');
       }
+      
       return sortedQuestions;
     } catch (error) {
+      console.error('Error fetching quiz questions:', error);
       return rejectWithValue(error.message ?? 'Unexpected error loading quiz data.');
     }
   },

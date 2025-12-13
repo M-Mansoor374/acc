@@ -208,7 +208,19 @@ const FeaturesExploreSectionComponent = () => {
   );
 
   return (
-    <div className="flex flex-col gap-24 bg-gradient-to-br from-white via-slate-50 to-sky-50 px-6 py-24 text-slate-900 sm:px-10 lg:px-16">
+    <div 
+      className="flex flex-col gap-24 px-6 py-24 text-slate-900 sm:px-10 lg:px-16 relative min-h-screen"
+      style={{
+        backgroundImage: 'url(/features.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed'
+      }}
+    >
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-white/60 pointer-events-none" />
+      <div className="relative z-10 flex flex-col gap-24">
       {/* Intro / Hero Section */}
       <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center">
         <motion.span
@@ -411,7 +423,7 @@ const FeaturesExploreSectionComponent = () => {
                     className={`flex flex-col gap-4 rounded-3xl bg-white/90 p-5 shadow-md shadow-sky-100/50 backdrop-blur ${cardHoverClasses}`}
                   >
                     <div className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${item.gradient} text-white shadow-md shadow-sky-300/40`}>
-                      <HiOutlineLightningBolt className="h-6 w-6" aria-hidden="true" />
+                      <HiLightningBolt className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <div className="flex flex-col gap-2">
                       <h3 className="text-lg font-semibold text-slate-900">{item.title}</h3>
@@ -556,6 +568,7 @@ const FeaturesExploreSectionComponent = () => {
         </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.12),_transparent_65%)]" aria-hidden="true" />
       </section>
+      </div>
     </div>
   );
 };

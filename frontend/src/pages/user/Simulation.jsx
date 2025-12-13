@@ -13,106 +13,10 @@ import {
 import { IoTrophyOutline, IoRibbonOutline } from 'react-icons/io5';
 import UserHeader from '../../components/UserHeader';
 import Footer from '../../components/Footer';
+import { getSimulations } from '../../services/api';
 
-const simulations = [
-  {
-    id: 1,
-    title: 'Mindful Decision Challenge',
-    description: 'Make thoughtful choices under pressure and master calm decision-making.',
-    difficulty: 'Medium',
-    xpReward: 150,
-    steps: [
-      {
-        question: 'You’re faced with a tough choice — what do you do?',
-        options: ['Pause and think', 'React immediately'],
-        correct: 0,
-        feedback: [
-          'You anchor yourself, evaluate the data, and move with clarity.',
-          'Acting impulsively causes misalignment across the team.',
-        ],
-        delta: [60, 20],
-      },
-      {
-        question: 'How do you handle feedback?',
-        options: ['Ignore it', 'Learn from it'],
-        correct: 1,
-        feedback: [
-          'Feedback dismissed. Growth stalls and XP gain drops.',
-          'You iterate with insight, unlocking a momentum streak.',
-        ],
-        delta: [20, 80],
-      },
-    ],
-  },
-  {
-    id: 2,
-    title: 'Creative Sprint Simulation',
-    description: 'Navigate a 48-hour sprint to craft an engaging product concept.',
-    difficulty: 'Hard',
-    xpReward: 240,
-    steps: [
-      {
-        question: 'Kickoff begins. Where do you focus first?',
-        options: ['Define the challenge statement', 'Jump straight into design artifacts'],
-        correct: 0,
-        feedback: [
-          'You set the wrong tone, leaving teammates uncertain.',
-          'Clear problem framing fuels a focused creative burst.',
-        ],
-        delta: [40, 80],
-      },
-      {
-        question: 'Mid-sprint feedback arrives—how do you adapt?',
-        options: ['Double down on the original plan', 'Run a quick alignment check-in'],
-        correct: 1,
-        feedback: [
-          'Ignoring feedback costs valuable insight and momentum.',
-          'Alignment multiplies synergy; your team syncs and iterates fast.',
-        ],
-        delta: [35, 90],
-      },
-      {
-        question: 'Pitch prep time: what’s your priority?',
-        options: ['Polish visuals endlessly', 'Craft a resonant narrative'],
-        correct: 1,
-        feedback: [
-          'Great visuals, but the story lacks connection — judges are confused.',
-          'Narrative clarity wins hearts and unlocks bonus XP.',
-        ],
-        delta: [45, 110],
-      },
-    ],
-  },
-  {
-    id: 3,
-    title: 'Empathy Feedback Loop',
-    description: 'Practice delivering and receiving feedback in a collaborative setting.',
-    difficulty: 'Easy',
-    xpReward: 120,
-    steps: [
-      {
-        question: 'Teammate shares a vulnerable insight — how do you respond?',
-        options: ['Offer empathetic validation', 'Change the subject quickly'],
-        correct: 0,
-        feedback: [
-          'You build trust and create space for honest collaboration.',
-          'The conversation shuts down; trust dissolves.',
-        ],
-        delta: [70, 25],
-      },
-      {
-        question: 'You receive constructive criticism. What next?',
-        options: ['Log it for action items', 'Defend your decisions'],
-        correct: 0,
-        feedback: [
-          'You transform critique into momentum. Growth unlocked.',
-          'Defensiveness blocks learning; XP remains low.',
-        ],
-        delta: [60, 30],
-      },
-    ],
-  },
-];
+// Default empty simulations - will be replaced by API data
+const defaultSimulations = [];
 
 const leaderboard = [
   { id: 'lb-01', name: 'NovaByte', xp: 4820, badge: 'Aurora Tier' },
@@ -147,18 +51,42 @@ const baseCardClasses =
 const SimulationPageComponent = () => {
   const navigate = useNavigate();
   const { simulationId } = useParams();
+  const [simulations, setSimulations] = useState(defaultSimulations);
+  const [loading, setLoading] = useState(true);
   const [activeSimulationId, setActiveSimulationId] = useState(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [xpEarned, setXpEarned] = useState(0);
   const [results, setResults] = useState([]);
   const [isComplete, setIsComplete] = useState(false);
 
+  // Fetch simulations from API
+  useEffect(() => {
+    const fetchSimulations = async () => {
+      try {
+        setLoading(true);
+        const response = await getSimulations();
+        if (response?.success && response?.data) {
+          setSimulations(response.data);
+        }
+      } catch (error) {
+        console.error('Failed to fetch simulations:', error);
+        setSimulations([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchSimulations();
+  }, []);
+
   // Sync URL params with state
   useEffect(() => {
-    if (simulationId) {
-      const id = parseInt(simulationId, 10);
-      if (id && simulations.some(sim => sim.id === id)) {
-        setActiveSimulationId(id);
+    if (simulationId && simulations.length > 0) {
+      // Find simulation by ID (can be string from API or number)
+      const foundSim = simulations.find(sim => 
+        sim.id === simulationId || sim.id?.toString() === simulationId || sim._id?.toString() === simulationId
+      );
+      if (foundSim) {
+        setActiveSimulationId(foundSim.id || foundSim._id);
         // Reset simulation state when loading from URL
         setCurrentStep(0);
         setXpEarned(0);
@@ -167,18 +95,22 @@ const SimulationPageComponent = () => {
       } else {
         navigate('/simulation', { replace: true });
       }
-    } else {
+    } else if (!simulationId) {
       setActiveSimulationId(null);
       setCurrentStep(0);
       setXpEarned(0);
       setResults([]);
       setIsComplete(false);
     }
-  }, [simulationId, navigate]);
+  }, [simulationId, navigate, simulations]);
 
   const activeSimulation = useMemo(
-    () => simulations.find((simulation) => simulation.id === activeSimulationId) ?? null,
-    [activeSimulationId],
+    () => simulations.find((simulation) => 
+      (simulation.id === activeSimulationId) || 
+      (simulation.id?.toString() === activeSimulationId?.toString()) ||
+      (simulation._id?.toString() === activeSimulationId?.toString())
+    ) ?? null,
+    [activeSimulationId, simulations],
   );
 
   const progressPercent = useMemo(() => {
@@ -189,8 +121,9 @@ const SimulationPageComponent = () => {
   }, [activeSimulation, currentStep]);
 
   const startSimulation = useCallback((simulationId) => {
-    navigate(`/simulation/${simulationId}`, { replace: true });
-    setActiveSimulationId(simulationId);
+    const simId = simulationId?.toString() || simulationId;
+    navigate(`/simulation/${simId}`, { replace: true });
+    setActiveSimulationId(simId);
     setCurrentStep(0);
     setXpEarned(0);
     setResults([]);
@@ -444,12 +377,12 @@ const SimulationPageComponent = () => {
         <div className="relative z-10 grid gap-8 sm:gap-10 md:gap-12 xl:grid-cols-[2fr_1fr]">
           <div className="flex flex-col gap-8 sm:gap-10 md:gap-12">
             {/* Simulation Selection */}
-            <section className="relative z-10 flex flex-col gap-4 sm:gap-5 md:gap-6">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4">
-                <div className="flex flex-col gap-1.5 sm:gap-2">
-                  <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold text-white">Choose your simulation</h2>
-                  <p className="text-[0.9rem] sm:text-sm md:text-base leading-relaxed text-slate-300">
-                    Each challenge amplifies a different dimension of your creative and collaborative flow.
+            <section className="relative z-10 flex flex-col gap-6 md:gap-8">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6">
+                <div className="flex flex-col gap-2 sm:gap-3">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight">Available Simulations</h2>
+                  <p className="text-sm sm:text-base md:text-lg leading-relaxed text-slate-300 max-w-2xl">
+                    Select a simulation to practice decision-making skills and earn XP. Each scenario offers unique challenges and learning opportunities.
                   </p>
                 </div>
                 {activeSimulation && (
@@ -458,140 +391,165 @@ const SimulationPageComponent = () => {
                     onClick={handleBackToSelection}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full border-2 border-violet-200 bg-gradient-to-r from-violet-50 to-indigo-50 px-3 sm:px-4 md:px-5 py-1.5 sm:py-2 text-[0.68rem] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-violet-700 shadow-md hover:border-violet-300 hover:shadow-lg transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 self-start sm:self-auto min-h-[44px]"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/20 bg-white/10 backdrop-blur-sm px-5 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-white/20 hover:border-white/30 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 self-start sm:self-auto min-h-[44px]"
                   >
-                    Return to list
+                    <HiOutlineArrowRight className="w-4 h-4 rotate-180" />
+                    <span>Back to List</span>
                   </motion.button>
                 )}
               </div>
-              <motion.div
-                layout
-                className="relative z-10 grid gap-5 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: 'easeOut', delay: 0.12 }}
-              >
-                {simulations.map((simulation) => {
+              {loading ? (
+                <div className="relative z-10 flex items-center justify-center py-16">
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                    className="w-12 h-12 border-4 border-white/20 border-t-white rounded-full"
+                  />
+                </div>
+              ) : simulations.length === 0 ? (
+                <div className="relative z-10 flex flex-col items-center justify-center py-16 text-center">
+                  <HiOutlineSparkles className="w-16 h-16 text-white/30 mb-4" />
+                  <p className="text-white/70 text-lg font-semibold mb-2">No simulations available</p>
+                  <p className="text-white/50 text-sm">Check back later for new simulations!</p>
+                </div>
+              ) : (
+                <motion.div
+                  layout
+                  className="relative z-10 grid gap-6 md:gap-8 grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, ease: 'easeOut', delay: 0.12 }}
+                >
+                  {simulations.map((simulation, index) => {
                   const difficultyConfig = {
                     Easy: { 
                       color: 'emerald', 
-                      bgFrom: 'from-emerald-500/10',
-                      bgTo: 'to-teal-500/10',
-                      borderColor: 'border-emerald-500/30',
-                      iconBg: 'bg-emerald-500',
-                      hoverShadow: 'hover:shadow-emerald-500/20',
-                      glowColor: 'rgba(16, 185, 129, 0.15)',
+                      accent: 'from-emerald-500 to-teal-500',
+                      accentLight: 'from-emerald-500/20 to-teal-500/20',
+                      border: 'border-emerald-500/30',
+                      bg: 'bg-emerald-500/10',
+                      text: 'text-emerald-400',
+                      badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
                     },
                     Medium: { 
                       color: 'amber', 
-                      bgFrom: 'from-amber-500/10',
-                      bgTo: 'to-orange-500/10',
-                      borderColor: 'border-amber-500/30',
-                      iconBg: 'bg-amber-500',
-                      hoverShadow: 'hover:shadow-amber-500/20',
-                      glowColor: 'rgba(245, 158, 11, 0.15)',
+                      accent: 'from-amber-500 to-orange-500',
+                      accentLight: 'from-amber-500/20 to-orange-500/20',
+                      border: 'border-amber-500/30',
+                      bg: 'bg-amber-500/10',
+                      text: 'text-amber-400',
+                      badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
                     },
                     Hard: { 
                       color: 'rose', 
-                      bgFrom: 'from-rose-500/10',
-                      bgTo: 'to-pink-500/10',
-                      borderColor: 'border-rose-500/30',
-                      iconBg: 'bg-rose-500',
-                      hoverShadow: 'hover:shadow-rose-500/20',
-                      glowColor: 'rgba(244, 63, 94, 0.15)',
+                      accent: 'from-rose-500 to-pink-500',
+                      accentLight: 'from-rose-500/20 to-pink-500/20',
+                      border: 'border-rose-500/30',
+                      bg: 'bg-rose-500/10',
+                      text: 'text-rose-400',
+                      badge: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
                     },
                   };
                   
                   const config = difficultyConfig[simulation.difficulty] || difficultyConfig.Medium;
-                  const isActive = activeSimulationId === simulation.id;
+                  const simId = simulation.id || simulation._id;
+                  const isActive = activeSimulationId === simId || activeSimulationId?.toString() === simId?.toString();
                   
                   return (
                     <motion.article
-                      key={simulation.id}
+                      key={simId}
                       layout
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: (simulation.id - 1) * 0.1 }}
-                      className={`group relative h-full flex flex-col overflow-hidden rounded-2xl border ${config.borderColor} bg-gradient-to-br from-slate-900/95 via-slate-900/98 ${config.bgTo} backdrop-blur-sm shadow-xl ${config.hoverShadow} hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 ${isActive ? 'ring-2 ring-indigo-400/50' : ''}`}
-                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.4, delay: index * 0.08 }}
+                      className={`group relative h-full flex flex-col overflow-hidden rounded-2xl border ${config.border} bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-slate-800/95 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 ${isActive ? 'ring-2 ring-indigo-400/50 shadow-indigo-500/20' : ''}`}
+                      whileHover={{ y: -8, scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
-                      {/* Top colored accent bar */}
-                      <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${config.bgFrom} ${config.bgTo}`} />
+                      {/* Top accent bar */}
+                      <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${config.accent}`} />
                       
-                      {/* Glow effect on hover */}
-                      <div 
-                        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                        style={{ 
-                          background: `radial-gradient(circle at 50% 0%, ${config.glowColor}, transparent 70%)` 
-                        }}
-                      />
+                      {/* Subtle background glow */}
+                      <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-gradient-to-br ${config.accentLight}`} />
                       
                       {/* Card content */}
-                      <div className="relative flex flex-col h-full p-6">
-                        {/* Header with icon and difficulty */}
-                        <div className="flex items-start justify-between mb-4">
-                          <motion.div 
-                            className={`flex-shrink-0 w-12 h-12 rounded-xl ${config.iconBg} flex items-center justify-center shadow-lg`}
-                            whileHover={{ scale: 1.1, rotate: 5 }}
-                          >
-                            <HiOutlineLightningBolt className="w-6 h-6 text-white" />
-                          </motion.div>
-                          
-                          <div className="flex flex-col items-end gap-2">
-                            <span className={`px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r ${config.bgFrom} ${config.bgTo} border ${config.borderColor} text-white uppercase tracking-wider`}>
-                              {simulation.difficulty}
-                            </span>
-                            <span className="text-xs text-slate-400 font-medium">
-                              Sim #{simulation.id}
-                            </span>
+                      <div className="relative flex flex-col h-full p-6 md:p-7">
+                        {/* Header Section */}
+                        <div className="flex items-start justify-between mb-5">
+                          <div className="flex items-center gap-3">
+                            <motion.div 
+                              className={`flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br ${config.accent} flex items-center justify-center shadow-lg`}
+                              whileHover={{ scale: 1.1, rotate: 5 }}
+                              transition={{ type: "spring", stiffness: 300 }}
+                            >
+                              <HiOutlineLightningBolt className="w-7 h-7 text-white" />
+                            </motion.div>
+                            <div className="flex flex-col">
+                              <span className={`inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold ${config.badge} border uppercase tracking-wider mb-1 w-fit`}>
+                                {simulation.difficulty}
+                              </span>
+                              <span className="text-xs text-slate-400 font-medium">
+                                #{index + 1}
+                              </span>
+                            </div>
                           </div>
-                          </div>
+                        </div>
                           
                         {/* Title */}
-                        <h3 className="text-xl font-bold text-white mb-3 leading-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-slate-300 transition-all">
+                        <h3 className="text-xl md:text-2xl font-bold text-white mb-3 leading-tight line-clamp-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-slate-200 transition-all duration-300">
                           {simulation.title}
                         </h3>
                         
                         {/* Description */}
-                        <p className="text-sm text-slate-300 leading-relaxed mb-5 flex-1">
-                              {simulation.description}
-                            </p>
+                        <p className="text-sm md:text-base text-slate-300 leading-relaxed mb-6 flex-1 line-clamp-3">
+                          {simulation.description}
+                        </p>
                         
-                        {/* Stats section */}
-                        <div className="flex items-center justify-between py-3 px-4 rounded-lg bg-slate-800/50 border border-slate-700/50 mb-4">
-                          <div className="flex items-center gap-2">
-                            <HiOutlineSparkles className="w-4 h-4 text-indigo-400" />
-                            <span className="text-xs text-slate-400 uppercase tracking-wide">Reward</span>
-                          </div>
-                          <span className="text-lg font-bold text-white">
-                            {simulation.xpReward} <span className="text-sm text-slate-400">XP</span>
+                        {/* Stats Grid */}
+                        <div className="grid grid-cols-2 gap-3 mb-6">
+                          {/* XP Reward */}
+                          <div className="flex flex-col p-3 rounded-xl bg-slate-800/60 border border-slate-700/50">
+                            <div className="flex items-center gap-2 mb-1">
+                              <HiOutlineSparkles className={`w-4 h-4 ${config.text}`} />
+                              <span className="text-xs text-slate-400 uppercase tracking-wide font-semibold">Reward</span>
+                            </div>
+                            <span className="text-lg md:text-xl font-bold text-white">
+                              {simulation.xpReward}
+                              <span className="text-xs text-slate-400 ml-1">XP</span>
                             </span>
                           </div>
-                        
-                        {/* Steps indicator */}
-                        <div className="flex items-center gap-2 mb-5 text-xs text-slate-400">
-                          <HiOutlineChartPie className="w-4 h-4" />
-                          <span>{simulation.steps.length} Decision Points</span>
+                          
+                          {/* Steps Count */}
+                          <div className="flex flex-col p-3 rounded-xl bg-slate-800/60 border border-slate-700/50">
+                            <div className="flex items-center gap-2 mb-1">
+                              <HiOutlineChartPie className={`w-4 h-4 ${config.text}`} />
+                              <span className="text-xs text-slate-400 uppercase tracking-wide font-semibold">Steps</span>
+                            </div>
+                            <span className="text-lg md:text-xl font-bold text-white">
+                              {simulation.steps.length}
+                              <span className="text-xs text-slate-400 ml-1">points</span>
+                            </span>
+                          </div>
                         </div>
                         
                         {/* Action button */}
-                          <motion.button
-                            type="button"
-                            onClick={() => startSimulation(simulation.id)}
-                          className={`w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm uppercase tracking-wider shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all duration-300 flex items-center justify-center gap-2 group/btn`}
+                        <motion.button
+                          type="button"
+                          onClick={() => startSimulation(simId)}
+                          className={`w-full py-3.5 px-5 rounded-xl bg-gradient-to-r ${config.accent} hover:opacity-90 text-white font-semibold text-sm uppercase tracking-wider shadow-lg shadow-black/20 hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group/btn`}
                           whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                          >
-                          <span>Launch Simulation</span>
-                          <HiOutlineArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
-                          </motion.button>
+                          whileTap={{ scale: 0.98 }}
+                        >
+                          <span>Start Simulation</span>
+                          <HiOutlineArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform duration-300" />
+                        </motion.button>
                       </div>
                     </motion.article>
                   );
                 })}
-              </motion.div>
+                </motion.div>
+              )}
             </section>
 
             {/* Active Simulation View */}

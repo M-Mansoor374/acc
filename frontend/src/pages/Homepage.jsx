@@ -87,36 +87,42 @@ const features = [
       title: 'Interactive Quizzes',
       description: 'Test your knowledge with engaging quizzes and earn XP points as you progress. Track your improvement over time.',
       color: 'from-yellow-400 to-orange-500',
+      caseStudyPath: '/case-study/interactive-quizzes',
     },
     {
       icon: <HiAcademicCap className="w-10 h-10" />,
       title: 'College Discovery',
       description: 'Explore your dream universities with detailed information, admission requirements, and success stories.',
       color: 'from-blue-600 to-indigo-600',
+      caseStudyPath: '/case-study/college-discovery',
     },
     {
       icon: <HiGift className="w-10 h-10" />,
       title: 'Rewards System',
       description: 'Unlock achievements, earn medals, and climb leaderboards. Make learning fun and rewarding.',
       color: 'from-purple-500 to-pink-500',
+      caseStudyPath: '/case-study/rewards-system',
     },
     {
       icon: <HiChartBar className="w-10 h-10" />,
       title: 'Progress Tracking',
       description: 'Monitor your learning journey with detailed analytics and personalized insights.',
       color: 'from-green-500 to-emerald-600',
+      caseStudyPath: '/case-study/progress-tracking',
     },
     {
       icon: <HiBookOpen className="w-10 h-10" />,
       title: 'Rich Resources',
       description: 'Access comprehensive study materials, guides, and tips from experts and successful students.',
       color: 'from-indigo-500 to-blue-600',
+      caseStudyPath: '/case-study/rich-resources',
     },
     {
       icon: <HiFire className="w-10 h-10" />,
       title: 'Daily Streaks',
       description: 'Build consistent learning habits with daily streaks and unlock special rewards.',
       color: 'from-red-500 to-orange-500',
+      caseStudyPath: '/case-study/daily-streaks',
     },
   ];
 
@@ -169,54 +175,54 @@ const StatCard = memo(({ icon, label, target, formatter, index }) => {
 
 StatCard.displayName = 'StatCard';
 
-const resourcePreviewItems = [
-  {
-    id: 'strategy',
-    title: 'Admissions Strategy Guides',
-    description: 'Step-by-step playbooks covering timeline planning, essay prompts, and application positioning.',
-    callout: 'Guided PDFs & Checklists',
-    highlights: ['Application Timeline Blueprint', 'Essay Brainstorm Canvas', 'Admission Pitch Framework'],
-  },
-  {
-    id: 'scholarships',
-    title: 'Scholarship Explorer',
-    description: 'Curated scholarship opportunities updated monthly with eligibility and deadline snapshots.',
-    callout: 'Funding Spotlight Series',
-    highlights: ['STEM Innovators Grant', 'First-Gen Scholars Fund', 'Creative Impact Fellowship'],
-  },
-  {
-    id: 'skills',
-    title: 'Skill Boost Sessions',
-    description: 'Micro-courses to sharpen interviews, portfolios, and leadership storytelling for your applications.',
-    callout: 'On-Demand Workshops',
-    highlights: ['Storytelling for Admissions', 'Portfolio Polish Lab', 'Interview Flow Practice'],
-  },
-];
-
 const aboutHighlights = [
   {
     id: 'roadmaps',
     title: 'Personalized Roadmaps',
     description: 'Adaptive milestones and nudges that reshape with every breakthrough you make.',
     badge: 'Adaptive Guidance',
+    icon: HiChartBar,
+    gradient: 'from-blue-500 via-cyan-500 to-teal-500',
+    bgGradient: 'from-blue-50 via-cyan-50 to-teal-50',
+    borderColor: 'border-blue-200',
+    textColor: 'text-blue-700',
+    badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
   },
   {
     id: 'community',
     title: 'Collaborative Community',
     description: 'Join squads, celebrate wins, and collect insights from globally diverse applicants.',
     badge: 'Peer Momentum',
+    icon: HiUsers,
+    gradient: 'from-purple-500 via-pink-500 to-rose-500',
+    bgGradient: 'from-purple-50 via-pink-50 to-rose-50',
+    borderColor: 'border-purple-200',
+    textColor: 'text-purple-700',
+    badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
   },
   {
     id: 'playbooks',
     title: 'Expert Playbooks',
     description: 'Unlock frameworks, masterclasses, and annotated essays curated by admissions mentors.',
     badge: 'Mentor Crafted',
+    icon: HiBookOpen,
+    gradient: 'from-indigo-500 via-blue-500 to-cyan-500',
+    bgGradient: 'from-indigo-50 via-blue-50 to-cyan-50',
+    borderColor: 'border-indigo-200',
+    textColor: 'text-indigo-700',
+    badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
   },
   {
     id: 'transparency',
     title: 'Progress Transparency',
     description: 'Interactive dashboards reveal streaks, readiness scores, and action priorities at a glance.',
     badge: 'Data Visibility',
+    icon: HiBadgeCheck,
+    gradient: 'from-emerald-500 via-teal-500 to-cyan-500',
+    bgGradient: 'from-emerald-50 via-teal-50 to-cyan-50',
+    borderColor: 'border-emerald-200',
+    textColor: 'text-emerald-700',
+    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
   },
 ];
 
@@ -255,21 +261,69 @@ const supportHighlights = [
       step: '01',
       title: 'Sign Up & Create Profile',
       description: 'Join thousands of learners on their journey to college acceptance.',
+      colors: {
+        gradient: 'from-blue-600 via-indigo-600 to-purple-600',
+        gradientText: 'from-blue-700 via-indigo-700 to-purple-700',
+        glow: 'from-blue-500 via-indigo-500 to-purple-500',
+        border: 'rgba(59, 130, 246, 0.5)',
+        shadow: 'rgba(59, 130, 246, 0.4)',
+        shimmer: 'rgba(59, 130, 246, 0.2)',
+        decorative: 'from-blue-500 to-indigo-500',
+        arrow: 'text-blue-500',
+        bgGradient: 'from-blue-50 to-indigo-50',
+        numberGradient: ['#1d4ed8', '#4338ca', '#7c3aed', '#4338ca', '#1d4ed8'],
+      },
     },
     {
       step: '02',
       title: 'Take Quizzes & Earn XP',
       description: 'Test your knowledge, earn points, and track your progress.',
+      colors: {
+        gradient: 'from-orange-600 via-amber-600 to-yellow-600',
+        gradientText: 'from-orange-700 via-amber-700 to-yellow-700',
+        glow: 'from-orange-500 via-amber-500 to-yellow-500',
+        border: 'rgba(249, 115, 22, 0.5)',
+        shadow: 'rgba(249, 115, 22, 0.4)',
+        shimmer: 'rgba(249, 115, 22, 0.2)',
+        decorative: 'from-orange-500 to-amber-500',
+        arrow: 'text-orange-500',
+        bgGradient: 'from-orange-50 to-amber-50',
+        numberGradient: ['#ea580c', '#d97706', '#ca8a04', '#d97706', '#ea580c'],
+      },
     },
     {
       step: '03',
       title: 'Explore Colleges',
       description: 'Discover universities that match your interests and goals.',
+      colors: {
+        gradient: 'from-emerald-600 via-teal-600 to-green-600',
+        gradientText: 'from-emerald-700 via-teal-700 to-green-700',
+        glow: 'from-emerald-500 via-teal-500 to-green-500',
+        border: 'rgba(16, 185, 129, 0.5)',
+        shadow: 'rgba(16, 185, 129, 0.4)',
+        shimmer: 'rgba(16, 185, 129, 0.2)',
+        decorative: 'from-emerald-500 to-teal-500',
+        arrow: 'text-emerald-500',
+        bgGradient: 'from-emerald-50 to-teal-50',
+        numberGradient: ['#059669', '#0d9488', '#16a34a', '#0d9488', '#059669'],
+      },
     },
     {
       step: '04',
       title: 'Unlock Achievements',
       description: 'Earn medals, climb leaderboards, and celebrate your success.',
+      colors: {
+        gradient: 'from-pink-600 via-rose-600 to-purple-600',
+        gradientText: 'from-pink-700 via-rose-700 to-purple-700',
+        glow: 'from-pink-500 via-rose-500 to-purple-500',
+        border: 'rgba(236, 72, 153, 0.5)',
+        shadow: 'rgba(236, 72, 153, 0.4)',
+        shimmer: 'rgba(236, 72, 153, 0.2)',
+        decorative: 'from-pink-500 to-rose-500',
+        arrow: 'text-pink-500',
+        bgGradient: 'from-pink-50 to-rose-50',
+        numberGradient: ['#db2777', '#e11d48', '#9333ea', '#e11d48', '#db2777'],
+      },
     },
   ];
 
@@ -553,14 +607,14 @@ const supportHighlights = [
                 />
                 <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:gap-8">
                   {features.map((feature, index) => (
+                    <Link key={feature.title} to={feature.caseStudyPath} className="block h-full">
                     <motion.article
-                      key={feature.title}
                       initial={{ opacity: 0, y: 30, scale: 0.95 }}
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
                       viewport={{ once: true, amount: 0.4 }}
                       transition={{ duration: 0.55, delay: index * 0.08 }}
                       whileHover={{ y: -12, scale: 1.02 }}
-                      className="group relative flex h-full flex-col gap-4 rounded-3xl border-2 border-white/80 bg-gradient-to-br from-white/90 via-white/80 to-white/90 p-6 sm:p-8 shadow-2xl shadow-purple-200/30 backdrop-blur-xl overflow-hidden"
+                        className="group relative flex h-full flex-col gap-4 rounded-3xl border-2 border-white/80 bg-gradient-to-br from-white/90 via-white/80 to-white/90 p-6 sm:p-8 shadow-2xl shadow-purple-200/30 backdrop-blur-xl overflow-hidden cursor-pointer"
                     >
                       {/* Animated Gradient Border on Hover */}
                       <motion.div
@@ -674,6 +728,7 @@ const supportHighlights = [
                         }}
                       />
                     </motion.article>
+                    </Link>
                   ))}
                 </div>
 
@@ -766,70 +821,72 @@ const supportHighlights = [
         </section>
 
         {/* About Section */}
-        <section id="about" className="relative overflow-hidden py-16 sm:py-20 md:py-24 bg-gradient-to-br from-blue-50/50 via-indigo-50/30 to-purple-50/50">
-          {/* Beautiful Background Accents */}
-          <div className="absolute inset-0">
+        <section id="about" className="relative overflow-hidden py-20 sm:py-24 md:py-32 bg-white">
+          {/* Elegant Background Pattern */}
+          <div className="absolute inset-0 opacity-40">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05),transparent_50%)]" />
+            <div className="absolute top-0 left-0 w-full h-full bg-[linear-gradient(to_right,rgba(59,130,246,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(59,130,246,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+          </div>
+
+          {/* Animated Background Accents */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <motion.div 
               animate={{ 
-                scale: [1, 1.2, 1],
-                opacity: [0.3, 0.5, 0.3],
+                scale: [1, 1.3, 1],
+                opacity: [0.1, 0.2, 0.1],
+                x: [0, 50, 0],
+                y: [0, -30, 0],
               }}
               transition={{ 
-                duration: 8, 
+                duration: 15, 
                 repeat: Infinity, 
                 ease: "easeInOut" 
               }}
-              className="absolute top-0 right-0 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl" 
+              className="absolute top-20 right-10 w-[500px] h-[500px] bg-gradient-to-br from-blue-400/20 via-cyan-400/15 to-transparent rounded-full blur-3xl" 
             />
             <motion.div 
               animate={{ 
-                scale: [1, 1.15, 1],
-                opacity: [0.2, 0.4, 0.2],
+                scale: [1, 1.2, 1],
+                opacity: [0.08, 0.18, 0.08],
+                x: [0, -40, 0],
+                y: [0, 40, 0],
               }}
               transition={{ 
-                duration: 10, 
-                repeat: Infinity, 
-                ease: "easeInOut",
-                delay: 1
-              }}
-              className="absolute bottom-0 left-0 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl" 
-            />
-            <motion.div 
-              animate={{ 
-                scale: [1, 1.1, 1],
-                opacity: [0.15, 0.3, 0.15],
-              }}
-              transition={{ 
-                duration: 12, 
+                duration: 18, 
                 repeat: Infinity, 
                 ease: "easeInOut",
                 delay: 2
               }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-400/15 rounded-full blur-3xl" 
+              className="absolute bottom-20 left-10 w-[600px] h-[600px] bg-gradient-to-br from-purple-400/20 via-pink-400/15 to-transparent rounded-full blur-3xl" 
             />
           </div>
 
           <div className="container relative mx-auto px-4 sm:px-6 md:px-8 lg:px-12 z-10">
-            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 md:gap-12 items-start lg:items-center">
+            <div className="max-w-7xl mx-auto">
+              {/* Header Section */}
               <motion.div
-                initial={{ opacity: 0, x: -24 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="space-y-4 sm:space-y-5 md:space-y-6 w-full"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.7 }}
+                className="text-center mb-12 sm:mb-16 md:mb-20"
               >
                 <motion.span 
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
                   whileHover={{ scale: 1.05 }}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-lg shadow-blue-500/30"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-lg shadow-blue-500/30 mb-6"
                 >
+                  <HiSparkles className="w-3.5 h-3.5" />
                   Why Acceptopia
                 </motion.span>
                 <motion.h2 
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent leading-tight ${headingFont}`}
+                  transition={{ duration: 0.7, delay: 0.1 }}
+                  className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent leading-tight mb-6 ${headingFont}`}
                 >
                   Built to support every learner on the road to acceptance
                 </motion.h2>
@@ -837,107 +894,82 @@ const supportHighlights = [
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="text-sm sm:text-base md:text-lg text-slate-700 leading-relaxed"
+                  transition={{ duration: 0.7, delay: 0.2 }}
+                  className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto"
                 >
                   Acceptopia blends gamified learning, curated resources, and a supportive community to help students stay motivated and informed throughout the admissions journey. Our platform adapts to your goals, celebrates achievements, and connects you with insights that matter.
                 </motion.p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
+              </motion.div>
+
+              {/* Main Content Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
+                {/* Feature Cards - Left 2 columns */}
+                <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {aboutHighlights.map((item, index) => {
-                    const colorSchemes = [
-                      { 
-                        gradient: 'from-blue-500 to-cyan-500', 
-                        bg: 'from-blue-50 to-cyan-50', 
-                        border: 'border-blue-200',
-                        text: 'text-blue-700',
-                        badge: 'bg-blue-100 text-blue-700',
-                        number: 'bg-gradient-to-br from-blue-500 to-cyan-500 text-white',
-                        hover: 'hover:border-blue-300 hover:shadow-blue-200/50'
-                      },
-                      { 
-                        gradient: 'from-purple-500 to-pink-500', 
-                        bg: 'from-purple-50 to-pink-50', 
-                        border: 'border-purple-200',
-                        text: 'text-purple-700',
-                        badge: 'bg-purple-100 text-purple-700',
-                        number: 'bg-gradient-to-br from-purple-500 to-pink-500 text-white',
-                        hover: 'hover:border-purple-300 hover:shadow-purple-200/50'
-                      },
-                      { 
-                        gradient: 'from-indigo-500 to-blue-500', 
-                        bg: 'from-indigo-50 to-blue-50', 
-                        border: 'border-indigo-200',
-                        text: 'text-indigo-700',
-                        badge: 'bg-indigo-100 text-indigo-700',
-                        number: 'bg-gradient-to-br from-indigo-500 to-blue-500 text-white',
-                        hover: 'hover:border-indigo-300 hover:shadow-indigo-200/50'
-                      },
-                      { 
-                        gradient: 'from-emerald-500 to-teal-500', 
-                        bg: 'from-emerald-50 to-teal-50', 
-                        border: 'border-emerald-200',
-                        text: 'text-emerald-700',
-                        badge: 'bg-emerald-100 text-emerald-700',
-                        number: 'bg-gradient-to-br from-emerald-500 to-teal-500 text-white',
-                        hover: 'hover:border-emerald-300 hover:shadow-emerald-200/50'
-                      },
-                    ];
-                    const colors = colorSchemes[index % colorSchemes.length];
-                    
+                    const Icon = item.icon;
                     return (
                     <motion.article
                       key={item.id}
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 30 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
-                        whileHover={{ y: -8, scale: 1.02 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.6, delay: index * 0.1 }}
+                        whileHover={{ y: -8 }}
                         className="group relative"
                       >
-                        <div className={`relative h-full min-h-[220px] sm:min-h-[240px] rounded-xl border-2 ${colors.border} bg-gradient-to-br ${colors.bg} p-5 sm:p-6 md:p-7 shadow-sm hover:shadow-xl ${colors.hover} transition-all duration-500 flex flex-col overflow-hidden`}>
-                          {/* Hover Gradient Overlay */}
+                        <div className={`relative h-full rounded-2xl border-2 ${item.borderColor} bg-gradient-to-br ${item.bgGradient} p-6 sm:p-7 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-500 flex flex-col overflow-hidden`}>
+                          {/* Animated Top Border */}
                           <motion.div
-                            className={`absolute inset-0 bg-gradient-to-br ${colors.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}
-                          />
-                          
-                          {/* Animated Accent Line */}
-                          <motion.div
-                            className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${colors.gradient}`}
+                            className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.gradient}`}
                             initial={{ scaleX: 0 }}
                             whileInView={{ scaleX: 1 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
+                            transition={{ duration: 0.8, delay: 0.2 + index * 0.1 }}
                           />
                           
-                          <div className="flex items-start justify-between gap-4 mb-4 relative z-10">
-                            <div className="flex items-center gap-3">
+                          {/* Glow Effect on Hover */}
+                          <motion.div
+                            className={`absolute -inset-1 bg-gradient-to-r ${item.gradient} opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500`}
+                          />
+                          
+                          {/* Number Badge */}
+                          <div className="flex items-start justify-between mb-5 relative z-10">
                               <motion.div 
                                 whileHover={{ scale: 1.1, rotate: 5 }}
-                                className={`flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-lg ${colors.number} font-semibold text-sm sm:text-base shadow-lg`}
+                              className={`flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white font-bold text-lg shadow-lg shadow-black/10`}
                               >
                               {String(index + 1).padStart(2, '0')}
                               </motion.div>
+                            <motion.div
+                              whileHover={{ scale: 1.1, rotate: -5 }}
+                              className={`p-3 rounded-xl bg-white/80 backdrop-blur-sm border-2 ${item.borderColor} shadow-md`}
+                            >
+                              <Icon className={`w-6 h-6 ${item.textColor}`} />
+                            </motion.div>
+                          </div>
+
+                          {/* Content */}
+                          <div className="flex flex-col gap-4 flex-grow relative z-10">
                               <motion.span 
                                 whileHover={{ scale: 1.05 }}
-                                className={`inline-flex items-center gap-1.5 rounded-full ${colors.badge} px-3 py-1 text-[10px] sm:text-xs font-medium uppercase tracking-wider border`}
+                              className={`inline-flex items-center w-fit rounded-full ${item.badgeColor} px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] border-2`}
                               >
                               {item.badge}
                               </motion.span>
-                          </div>
-                          </div>
-                          <div className="flex flex-col gap-3 flex-grow relative z-10">
-                            <h3 className={`text-lg sm:text-xl font-semibold text-slate-900 leading-tight transition-colors duration-300 ${headingFont}`} style={{ color: 'inherit' }}>
+                            <h3 className={`text-xl sm:text-2xl font-bold text-slate-900 leading-tight ${headingFont}`}>
                               {item.title}
                             </h3>
                             <p className="text-sm sm:text-base text-slate-600 leading-relaxed flex-grow">
                               {item.description}
                             </p>
                           </div>
-                          <div className={`mt-6 pt-4 border-t ${colors.border} relative z-10`}>
+
+                          {/* Learn More Link */}
                             <motion.div 
+                            className={`mt-6 pt-5 border-t-2 ${item.borderColor} relative z-10`}
                               whileHover={{ x: 5 }}
-                              className={`flex items-center gap-2 text-xs font-medium ${colors.text} uppercase tracking-wider cursor-pointer`}
                             >
+                            <div className={`flex items-center gap-2 text-sm font-semibold ${item.textColor} uppercase tracking-wider cursor-pointer`}>
                               <span>Learn More</span>
                               <motion.div
                                 animate={{ x: [0, 4, 0] }}
@@ -947,27 +979,26 @@ const supportHighlights = [
                                   ease: "easeInOut" 
                                 }}
                               >
-                                <HiArrowRight className="w-3 h-3" />
+                                <HiArrowRight className="w-4 h-4" />
                               </motion.div>
+                            </div>
                             </motion.div>
-                        </div>
                       </div>
                     </motion.article>
                     );
                   })}
                 </div>
-              </motion.div>
 
-              {/* Acceptance Snapshot Card */}
+                {/* Acceptance Snapshot Card - Right Column */}
               <motion.div
-                initial={{ opacity: 0, x: 24 }}
+                  initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                whileHover={{ scale: 1.01 }}
-                className="relative w-full mt-8 lg:mt-0 group"
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.7, delay: 0.2 }}
+                  whileHover={{ scale: 1.02 }}
+                  className="lg:col-span-1 relative group"
               >
-                <div className="relative rounded-xl border-2 border-indigo-200 bg-gradient-to-br from-white via-indigo-50/30 to-blue-50/30 p-5 sm:p-6 md:p-8 shadow-lg hover:shadow-2xl hover:border-indigo-300 transition-all duration-500 space-y-6 overflow-hidden">
+                  <div className="relative h-full rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-white via-indigo-50/40 to-blue-50/40 p-6 sm:p-7 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden">
                   {/* Animated Background Gradient */}
                   <motion.div
                     className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
@@ -975,26 +1006,28 @@ const supportHighlights = [
                   
                   {/* Top Accent Line */}
                   <motion.div
-                    className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-blue-500 to-purple-500"
+                      className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-blue-500 to-purple-500"
                     initial={{ scaleX: 0 }}
                     whileInView={{ scaleX: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
+                      transition={{ duration: 1 }}
                   />
                   
-                  <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    {/* Header */}
+                    <div className="relative z-10 mb-6">
+                      <div className="flex items-center justify-between mb-4">
                     <motion.h3 
                       whileHover={{ scale: 1.05 }}
-                      className={`text-lg sm:text-xl font-bold bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 bg-clip-text text-transparent ${headingFont}`}
+                          className={`text-xl sm:text-2xl font-bold bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 bg-clip-text text-transparent ${headingFont}`}
                     >
                       Acceptance Snapshot
                     </motion.h3>
                     <motion.span 
-                      whileHover={{ scale: 1.05 }}
+                          whileHover={{ scale: 1.1 }}
                       animate={{ 
                         boxShadow: [
                           '0 0 0 0 rgba(59, 130, 246, 0.4)',
-                          '0 0 0 4px rgba(59, 130, 246, 0)',
+                              '0 0 0 6px rgba(59, 130, 246, 0)',
                           '0 0 0 0 rgba(59, 130, 246, 0)',
                         ],
                       }}
@@ -1002,10 +1035,10 @@ const supportHighlights = [
                         duration: 2, 
                         repeat: Infinity 
                       }}
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-3 py-1 text-xs font-medium text-white shadow-md"
+                          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-3 py-1.5 text-xs font-semibold text-white shadow-lg"
                     >
                       <motion.span 
-                        animate={{ opacity: [1, 0.5, 1] }}
+                            animate={{ opacity: [1, 0.3, 1] }}
                         transition={{ 
                           duration: 1.5, 
                           repeat: Infinity 
@@ -1015,61 +1048,66 @@ const supportHighlights = [
                       Live Data
                     </motion.span>
                   </div>
-                  <div className="relative z-10 grid grid-cols-2 gap-4">
+                    </div>
+
+                    {/* Stats Grid */}
+                    <div className="relative z-10 grid grid-cols-2 gap-4 mb-6">
                     {[
-                      { label: 'Avg. Application Lift', value: '37%', color: 'from-blue-500 to-cyan-500', bg: 'from-blue-50 to-cyan-50' },
-                      { label: 'Community Events Monthly', value: '18+', color: 'from-purple-500 to-pink-500', bg: 'from-purple-50 to-pink-50' },
-                      { label: 'Mentor Sessions Booked', value: '3,200', color: 'from-indigo-500 to-blue-500', bg: 'from-indigo-50 to-blue-50' },
-                      { label: 'Success Stories Shared', value: '4,500+', color: 'from-emerald-500 to-teal-500', bg: 'from-emerald-50 to-teal-50' },
+                        { label: 'Avg. Application Lift', value: '37%', gradient: 'from-blue-500 to-cyan-500', bg: 'from-blue-50 to-cyan-50', border: 'border-blue-200' },
+                        { label: 'Community Events Monthly', value: '18+', gradient: 'from-purple-500 to-pink-500', bg: 'from-purple-50 to-pink-50', border: 'border-purple-200' },
+                        { label: 'Mentor Sessions Booked', value: '3,200', gradient: 'from-indigo-500 to-blue-500', bg: 'from-indigo-50 to-blue-50', border: 'border-indigo-200' },
+                        { label: 'Success Stories Shared', value: '4,500+', gradient: 'from-emerald-500 to-teal-500', bg: 'from-emerald-50 to-teal-50', border: 'border-emerald-200' },
                     ].map((metric, idx) => (
                       <motion.div
                         key={metric.label}
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: 0.1 + idx * 0.1 }}
                         whileHover={{ scale: 1.05, y: -4 }}
-                        className={`rounded-lg bg-gradient-to-br ${metric.bg} p-4 text-center border-2 border-slate-200 hover:border-slate-300 transition-all duration-300 shadow-sm hover:shadow-md`}
+                          className={`rounded-xl bg-gradient-to-br ${metric.bg} p-4 text-center border-2 ${metric.border} hover:shadow-lg transition-all duration-300`}
                       >
                         <motion.div 
-                          animate={{ scale: [1, 1.05, 1] }}
+                            animate={{ scale: [1, 1.08, 1] }}
                           transition={{ 
-                            duration: 2, 
+                              duration: 2.5, 
                             repeat: Infinity, 
                             ease: "easeInOut",
-                            delay: idx * 0.3
+                              delay: idx * 0.4
                           }}
-                          className={`text-2xl sm:text-3xl font-bold bg-gradient-to-r ${metric.color} bg-clip-text text-transparent mb-1`}
+                            className={`text-2xl sm:text-3xl font-bold bg-gradient-to-r ${metric.gradient} bg-clip-text text-transparent mb-2`}
                         >
                           {metric.value}
                         </motion.div>
-                        <div className="text-xs font-medium uppercase tracking-wide text-slate-600">
+                          <div className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-600 leading-tight">
                           {metric.label}
                       </div>
                       </motion.div>
                     ))}
                   </div>
+
+                    {/* Testimonial */}
                   <motion.div 
                     whileHover={{ scale: 1.02 }}
-                    className="relative z-10 rounded-lg border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-blue-50/80 to-purple-50/80 p-5 shadow-md"
+                      className={`relative z-10 rounded-xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-blue-50/90 to-purple-50/90 p-5 shadow-md backdrop-blur-sm`}
                   >
                     <div className="flex items-start gap-3">
                       <motion.div
-                        animate={{ rotate: [0, 5, -5, 0] }}
+                          animate={{ rotate: [0, 8, -8, 0] }}
                         transition={{ 
-                          duration: 4, 
+                            duration: 5, 
                           repeat: Infinity, 
                           ease: "easeInOut" 
                         }}
-                        className="text-3xl text-indigo-300 font-serif leading-none mt-1"
+                          className="text-4xl text-indigo-400 font-serif leading-none mt-1"
                       >
                         "
                       </motion.div>
                       <div className="flex-1">
-                        <p className="text-sm sm:text-base text-slate-700 leading-relaxed italic mb-3">
+                          <p className="text-sm sm:text-base text-slate-700 leading-relaxed italic mb-3 font-medium">
                           Acceptopia's personalized challenges and accountability loop gave me the clarity I needed during application crunch time.
                         </p>
-                        <p className="text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">
+                          <p className="text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">
                           — Jordan P., Stanford Admit
                         </p>
                   </div>
@@ -1077,225 +1115,13 @@ const supportHighlights = [
                   </motion.div>
                 </div>
               </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* Resources Preview Section */}
-        <section id="resources" className="relative overflow-hidden py-12 sm:py-16 md:py-20 bg-gradient-to-br from-violet-50/30 via-indigo-50/20 to-blue-50/30">
-          {/* Beautiful Background Accents */}
-          <div className="absolute inset-0">
-            <motion.div 
-              animate={{ 
-                scale: [1, 1.15, 1],
-                opacity: [0.2, 0.35, 0.2],
-              }}
-              transition={{ 
-                duration: 10, 
-                repeat: Infinity, 
-                ease: "easeInOut" 
-              }}
-              className="absolute top-0 left-1/4 w-96 h-96 bg-violet-400/15 rounded-full blur-3xl" 
-            />
-            <motion.div 
-              animate={{ 
-                scale: [1, 1.2, 1],
-                opacity: [0.15, 0.3, 0.15],
-              }}
-              transition={{ 
-                duration: 12, 
-                repeat: Infinity, 
-                ease: "easeInOut",
-                delay: 1.5
-              }}
-              className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-400/15 rounded-full blur-3xl" 
-            />
-          </div>
-
-          <div className="container relative mx-auto px-6 sm:px-8 lg:px-12 z-10">
-            <div className="max-w-7xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="text-center mb-10 sm:mb-14"
-              >
-                <motion.span 
-                  whileHover={{ scale: 1.05 }}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white shadow-lg shadow-violet-500/30"
-                >
-                  <HiSparkles className="w-3 h-3" />
-                  Resources Preview
-                </motion.span>
-                <motion.h2 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className={`mt-4 text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-slate-900 via-violet-900 to-indigo-900 bg-clip-text text-transparent ${headingFont}`}
-                >
-                  Explore the toolkit awaiting inside Acceptopia
-                </motion.h2>
-                <motion.p 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="mt-3 text-sm sm:text-base md:text-lg text-slate-700 max-w-2xl mx-auto px-4"
-                >
-                  Sample the playbooks, scholarship highlights, and skill boosts you can unlock after signing up.
-                </motion.p>
-              </motion.div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                {resourcePreviewItems.map((resource, index) => {
-                  const colorSchemes = [
-                    { 
-                      gradient: 'from-amber-500 to-orange-500', 
-                      bg: 'from-amber-50 to-orange-50', 
-                      border: 'border-amber-200',
-                      text: 'text-amber-700',
-                      badge: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white',
-                      highlight: 'from-amber-100 to-orange-100',
-                      hover: 'hover:border-amber-300 hover:shadow-amber-200/50',
-                      dot: 'from-amber-500 to-orange-500'
-                    },
-                    { 
-                      gradient: 'from-rose-500 to-pink-500', 
-                      bg: 'from-rose-50 to-pink-50', 
-                      border: 'border-rose-200',
-                      text: 'text-rose-700',
-                      badge: 'bg-gradient-to-r from-rose-500 to-pink-500 text-white',
-                      highlight: 'from-rose-100 to-pink-100',
-                      hover: 'hover:border-rose-300 hover:shadow-rose-200/50',
-                      dot: 'from-rose-500 to-pink-500'
-                    },
-                    { 
-                      gradient: 'from-cyan-500 to-blue-500', 
-                      bg: 'from-cyan-50 to-blue-50', 
-                      border: 'border-cyan-200',
-                      text: 'text-cyan-700',
-                      badge: 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white',
-                      highlight: 'from-cyan-100 to-blue-100',
-                      hover: 'hover:border-cyan-300 hover:shadow-cyan-200/50',
-                      dot: 'from-cyan-500 to-blue-500'
-                    },
-                  ];
-                  const colors = colorSchemes[index % colorSchemes.length];
-                  
-                  return (
-                  <motion.article
-                    key={resource.id}
-                    initial={{ opacity: 0, y: 28 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.55, delay: index * 0.08 }}
-                      whileHover={{ y: -10, scale: 1.02 }}
-                      className="group relative"
-                    >
-                      <div className={`relative flex flex-col gap-5 rounded-3xl border-2 ${colors.border} bg-gradient-to-br ${colors.bg} p-6 sm:p-8 shadow-lg hover:shadow-2xl ${colors.hover} transition-all duration-500 overflow-hidden`}>
-                        {/* Hover Gradient Overlay */}
-                        <motion.div
-                          className={`absolute inset-0 bg-gradient-to-br ${colors.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}
-                        />
-                        
-                        {/* Animated Accent Line */}
-                        <motion.div
-                          className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${colors.gradient}`}
-                          initial={{ scaleX: 0 }}
-                          whileInView={{ scaleX: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
-                        />
-                        
-                        {/* Glow Effect */}
-                        <div className={`absolute -top-20 right-0 h-32 w-32 rounded-full bg-gradient-to-br ${colors.gradient} opacity-0 group-hover:opacity-20 blur-3xl transition-opacity duration-500`} aria-hidden="true" />
-                        
-                        <motion.span 
-                          whileHover={{ scale: 1.05 }}
-                          className={`inline-flex items-center rounded-full ${colors.badge} px-3 py-1 text-[11px] font-semibold tracking-[0.28em] uppercase shadow-md relative z-10`}
-                        >
-                      {resource.callout}
-                        </motion.span>
-                        <h3 className={`text-xl font-semibold text-slate-900 relative z-10 ${headingFont}`}>{resource.title}</h3>
-                        <p className="text-sm text-slate-600 leading-relaxed relative z-10">{resource.description}</p>
-                        <div className="flex flex-col gap-2 relative z-10">
-                          {resource.highlights.map((item, idx) => (
-                            <motion.div
-                          key={item}
-                              initial={{ opacity: 0, x: -10 }}
-                              whileInView={{ opacity: 1, x: 0 }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 0.4, delay: 0.3 + idx * 0.1 }}
-                              whileHover={{ scale: 1.02, x: 4 }}
-                              className={`flex items-center gap-2 rounded-xl border-2 ${colors.border} bg-gradient-to-r ${colors.highlight} px-3 py-2 text-xs font-semibold uppercase tracking-[0.25em] ${colors.text} cursor-pointer transition-all duration-300`}
-                        >
-                              <motion.span 
-                                animate={{ scale: [1, 1.2, 1] }}
-                                transition={{ 
-                                  duration: 2, 
-                                  repeat: Infinity, 
-                                  ease: "easeInOut",
-                                  delay: idx * 0.2
-                                }}
-                                className={`h-2 w-2 rounded-full bg-gradient-to-r ${colors.dot}`}
-                              />
-                          {item}
-                            </motion.div>
-                      ))}
-                    </div>
-                        <div className="mt-auto pt-4 border-t border-slate-200 relative z-10">
-                          <span className="text-xs font-medium uppercase tracking-[0.3em] text-slate-500">
-                        Preview Only · Full Access After Sign Up
-                      </span>
-                        </div>
-                    </div>
-                  </motion.article>
-                  );
-                })}
               </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="mt-10 flex justify-center"
-              >
-                <Link
-                  to="/signup"
-                  className="group relative inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-violet-500 via-indigo-500 to-blue-500 px-8 py-4 text-sm font-semibold uppercase tracking-[0.3em] text-white shadow-xl shadow-indigo-500/40 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-indigo-500/50 overflow-hidden"
-                >
-                  {/* Animated Background */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  />
-                  <motion.span
-                    animate={{ x: [0, 4, 0] }}
-                    transition={{ 
-                      duration: 1.5, 
-                      repeat: Infinity, 
-                      ease: "easeInOut" 
-                    }}
-                    className="relative z-10"
-                >
-                  View Complete Library
-                  </motion.span>
-                  <motion.div
-                    whileHover={{ x: 4 }}
-                    className="relative z-10"
-                  >
-                  <HiArrowRight className="h-4 w-4" />
-                  </motion.div>
-                </Link>
-              </motion.div>
             </div>
           </div>
         </section>
 
         {/* How It Works Section */}
-        <section className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <section className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100">
           <div className="container mx-auto px-6 sm:px-8 lg:px-12">
             <div className="max-w-7xl mx-auto">
               <motion.div
@@ -1320,28 +1146,168 @@ const supportHighlights = [
                 {howItWorks.map((step, index) => (
                   <motion.div
                     key={step.step}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 50, scale: 0.9 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="relative"
+                    transition={{ 
+                      duration: 0.6, 
+                      delay: index * 0.15,
+                      type: "spring",
+                      stiffness: 100,
+                      damping: 15
+                    }}
+                    className="relative group"
                   >
-                    <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100 text-center relative z-10">
-                      <div className="text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-3 sm:mb-4">
-                        {step.step}
-                      </div>
-                      <h3 className={`text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 ${headingFont}`}>
+            <motion.div 
+              animate={{ 
+                        y: [0, -8, 0],
+              }}
+              transition={{ 
+                        duration: 3,
+                repeat: Infinity, 
+                        ease: "easeInOut",
+                        delay: index * 0.3 + 0.6
+                      }}
+                      whileHover={{ 
+                        y: -12,
+                        scale: 1.05,
+                        transition: { duration: 0.3 }
+                      }}
+                      className="relative"
+                    >
+                    {/* Animated Background Glow */}
+                    <motion.div
+                      animate={{
+                        opacity: [0.3, 0.6, 0.3],
+                        scale: [1, 1.05, 1],
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: index * 0.2
+                      }}
+                      className={`absolute -inset-1 bg-gradient-to-r ${step.colors.glow} rounded-xl sm:rounded-2xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500`}
+                    />
+                    
+                    <motion.div 
+                      className={`bg-gradient-to-br ${step.colors.bgGradient} rounded-xl sm:rounded-2xl shadow-xl p-6 sm:p-8 border-2 border-gray-200 text-center relative z-10 overflow-hidden`}
+                      whileHover={{
+                        boxShadow: `0 25px 50px -12px ${step.colors.shadow}`,
+                        borderColor: step.colors.border,
+                        borderWidth: '2px'
+                      }}
+                    >
+                      {/* Shimmer Effect */}
+                      <motion.div
+                        className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
+                        style={{
+                          background: `linear-gradient(90deg, transparent, ${step.colors.shimmer}, transparent)`,
+                        }}
+                      />
+                      
+                      {/* Animated Number */}
+            <motion.div 
+              animate={{ 
+                          scale: [1, 1.1, 1],
+                          rotate: [0, 5, -5, 0],
+                        }}
+                        transition={{
+                          duration: 4,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: index * 0.2
+                        }}
+                        className={`text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r ${step.colors.gradientText} mb-3 sm:mb-4 relative`}
+                      >
+                        <motion.span
+                          animate={{
+                            backgroundPosition: ['0%', '100%', '0%'],
+                          }}
+                          transition={{
+                            duration: 3,
+                            repeat: Infinity,
+                            ease: "linear"
+                          }}
+                          style={{
+                            background: `linear-gradient(90deg, ${step.colors.numberGradient.join(', ')})`,
+                            backgroundSize: '200% 100%',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                            backgroundClip: 'text',
+                          }}
+                        >
+                          {step.step}
+                        </motion.span>
+                      </motion.div>
+                      
+                      {/* Title with Hover Effect */}
+                      <motion.h3 
+                        className={`text-lg sm:text-xl font-extrabold mb-2 sm:mb-3 ${headingFont} relative bg-gradient-to-r ${step.colors.gradientText} bg-clip-text text-transparent`}
+                        whileHover={{ scale: 1.05 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                      >
                         {step.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-gray-600">
+                      </motion.h3>
+                      
+                      {/* Description */}
+                      <motion.p 
+                        className="text-sm sm:text-base text-gray-700 font-medium"
+                        initial={{ opacity: 0.9 }}
+                        whileHover={{ opacity: 1 }}
+                      >
                         {step.description}
-                      </p>
-                    </div>
-                    {index < howItWorks.length - 1 && (
-                      <div className="hidden lg:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-0">
-                        <HiArrowRight className="w-6 h-6 sm:w-8 sm:h-8 text-blue-400" />
+                      </motion.p>
+                      
+                      {/* Animated Decorative Elements */}
+                      <div className="absolute top-2 right-2 w-20 h-20 opacity-20 group-hover:opacity-30 transition-opacity">
+                        <motion.div
+                          animate={{
+                            rotate: 360,
+                scale: [1, 1.2, 1],
+              }}
+              transition={{ 
+                            duration: 8,
+                            repeat: Infinity,
+                            ease: "linear"
+                          }}
+                          className={`w-full h-full rounded-full bg-gradient-to-br ${step.colors.decorative} blur-2xl`}
+                        />
                       </div>
+                      
+                      {/* Gradient Border Effect */}
+                      <motion.div
+                        className={`absolute inset-0 rounded-xl sm:rounded-2xl bg-gradient-to-r ${step.colors.gradient} opacity-0 group-hover:opacity-20 transition-opacity duration-500 -z-10`}
+                      />
+                      
+                      {/* Top Gradient Stripe */}
+                      <div className={`absolute top-0 left-0 right-0 h-2 bg-gradient-to-r ${step.colors.gradient} rounded-t-xl sm:rounded-t-2xl`} />
+                    </motion.div>
+                    
+                    {/* Animated Arrow */}
+                    {index < howItWorks.length - 1 && (
+                      <motion.div 
+                        className="hidden lg:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-0"
+                        animate={{
+                          x: [0, 8, 0],
+                          opacity: [0.5, 1, 0.5],
+                        }}
+                        transition={{
+                          duration: 2,
+                repeat: Infinity, 
+                ease: "easeInOut",
+                          delay: index * 0.3
+                        }}
+                      >
+                        <motion.div
+                          whileHover={{ scale: 1.3, x: 5 }}
+                          transition={{ type: "spring", stiffness: 400 }}
+                        >
+                          <HiArrowRight className={`w-6 h-6 sm:w-8 sm:h-8 ${step.colors.arrow} drop-shadow-lg`} />
+                        </motion.div>
+                      </motion.div>
                     )}
+                    </motion.div>
                   </motion.div>
                 ))}
               </div>
@@ -1350,207 +1316,686 @@ const supportHighlights = [
         </section>
 
         {/* Testimonials Section */}
-        <section className="py-12 sm:py-16 md:py-20 bg-white">
-          <div className="container mx-auto px-6 sm:px-8 lg:px-12">
+        <section className="relative py-16 sm:py-20 md:py-24 lg:py-28 bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 overflow-hidden">
+          {/* Animated Background Elements */}
+          <div className="absolute inset-0 overflow-hidden">
+            <motion.div
+              animate={{
+                scale: [1, 1.4, 1],
+                rotate: [0, 90, 0],
+                x: [0, 40, 0],
+                opacity: [0.2, 0.4, 0.2],
+              }}
+              transition={{
+                duration: 12,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute top-0 left-0 h-80 w-80 rounded-full bg-gradient-to-br from-purple-300/30 via-pink-300/20 to-rose-300/30 blur-3xl"
+            />
+            <motion.div
+              animate={{
+                scale: [1, 1.3, 1],
+                rotate: [0, -90, 0],
+                x: [0, -30, 0],
+                opacity: [0.15, 0.35, 0.15],
+              }}
+              transition={{
+                duration: 15,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-gradient-to-br from-blue-300/30 via-indigo-300/20 to-purple-300/30 blur-3xl"
+            />
+            {[...Array(8)].map((_, i) => (
+              <motion.div
+                key={i}
+                animate={{
+                  y: [0, -40, 0],
+                  x: [0, Math.sin(i) * 25, 0],
+                  opacity: [0.1, 0.3, 0.1],
+                  scale: [1, 1.3, 1],
+                }}
+                transition={{
+                  duration: 4 + i * 0.5,
+                  repeat: Infinity,
+                  delay: i * 0.3,
+                  ease: "easeInOut"
+                }}
+                className="absolute rounded-full"
+                style={{
+                  left: `${5 + i * 12}%`,
+                  top: `${10 + (i % 4) * 25}%`,
+                  width: `${6 + (i % 3) * 3}px`,
+                  height: `${6 + (i % 3) * 3}px`,
+                  background: i % 3 === 0 
+                    ? 'linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(236, 72, 153, 0.4))'
+                    : i % 3 === 1
+                    ? 'linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(139, 92, 246, 0.4))'
+                    : 'linear-gradient(135deg, rgba(236, 72, 153, 0.4), rgba(59, 130, 246, 0.4))',
+                }}
+              />
+            ))}
+          </div>
+
+          <div className="container relative mx-auto px-6 sm:px-8 lg:px-12 z-10">
             <div className="max-w-7xl mx-auto">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="text-center mb-8 sm:mb-12 md:mb-16"
+                className="text-center mb-12 sm:mb-16 md:mb-20"
               >
-                <h2 className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4 px-2 ${headingFont}`}>
+                <motion.span 
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-100 via-pink-100 to-blue-100 border-2 border-purple-200/50 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-purple-700 mb-6 shadow-lg"
+                >
+                  <motion.div
+                    animate={{ rotate: [0, 360] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                >
+                    <HiSparkles className="h-4 w-4 text-purple-600" />
+                  </motion.div>
+                  Testimonials
+                </motion.span>
+                <motion.h2 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 }}
+                  className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 px-2 ${headingFont}`}
+                >
                   Loved by{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600">
                     Students
                   </span>
-                </h2>
-                <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto px-4">
+                </motion.h2>
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 }}
+                  className="text-base sm:text-lg md:text-xl text-slate-700 max-w-2xl mx-auto px-4 font-medium"
+                >
                   See what our community has to say about their experience
-                </p>
+                </motion.p>
               </motion.div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                {testimonials.map((testimonial, index) => (
-                  <motion.div
-                    key={testimonial.name}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                {testimonials.map((testimonial, index) => {
+                  const colorSchemes = [
+                    { 
+                      bg: 'from-purple-100/90 via-pink-100/90 to-rose-100/90',
+                      border: 'border-purple-200/50',
+                      glow: 'from-purple-400/30 via-pink-400/20 to-rose-400/30',
+                      text: 'text-purple-700',
+                      divider: 'border-purple-200',
+                      nameGradient: 'from-purple-700 via-pink-700 to-rose-700',
+                    },
+                    { 
+                      bg: 'from-blue-100/90 via-cyan-100/90 to-indigo-100/90',
+                      border: 'border-blue-200/50',
+                      glow: 'from-blue-400/30 via-cyan-400/20 to-indigo-400/30',
+                      text: 'text-blue-700',
+                      divider: 'border-blue-200',
+                      nameGradient: 'from-blue-700 via-cyan-700 to-indigo-700',
+                    },
+                    { 
+                      bg: 'from-emerald-100/90 via-teal-100/90 to-cyan-100/90',
+                      border: 'border-emerald-200/50',
+                      glow: 'from-emerald-400/30 via-teal-400/20 to-cyan-400/30',
+                      text: 'text-emerald-700',
+                      divider: 'border-emerald-200',
+                      nameGradient: 'from-emerald-700 via-teal-700 to-cyan-700',
+                    },
+                  ];
+                  const colors = colorSchemes[index % colorSchemes.length];
+                  
+                  return (
+                    <motion.div
+                      key={testimonial.name}
+                      initial={{ opacity: 0, y: 40, rotateY: -15 }}
+                      whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    whileHover={{ scale: 1.03, y: -5 }}
-                    className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl sm:rounded-2xl shadow-lg p-6 sm:p-8 border border-blue-100"
-                  >
-                    <div className="flex items-center gap-1 mb-3 sm:mb-4">
-                      {[...Array(testimonial.rating)].map((_, i) => (
-                        <HiStar key={i} className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400 fill-current" />
+                      transition={{ 
+                        duration: 0.6, 
+                        delay: index * 0.15,
+                        type: "spring",
+                        stiffness: 100
+                      }}
+                      whileHover={{ y: -10, rotateY: 5, scale: 1.03 }}
+                      className={`group relative bg-gradient-to-br ${colors.bg} backdrop-blur-sm rounded-2xl sm:rounded-3xl shadow-xl hover:shadow-2xl p-6 sm:p-8 border-2 ${colors.border} transition-all overflow-hidden`}
+                      style={{ perspective: '1000px' }}
+                    >
+                      {/* Animated Background Glow */}
+                        <motion.div
+                        animate={{
+                          scale: [1, 1.4, 1],
+                          rotate: [0, 180, 360],
+                          opacity: [0.2, 0.4, 0.2],
+                        }}
+                        transition={{
+                          duration: 8,
+                          repeat: Infinity,
+                          ease: "linear"
+                        }}
+                        className={`absolute -top-20 -right-20 h-40 w-40 rounded-full bg-gradient-to-br ${colors.glow} blur-3xl`}
+                        />
+                        
+                      {/* Shimmer Effect */}
+                        <motion.div
+                        className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
+                        style={{
+                          background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent)',
+                        }}
+                      />
+                      
+                      {/* Floating Stars */}
+                      <div className="flex items-center gap-1 mb-4 sm:mb-5 relative z-10">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                            <motion.div
+                            key={i}
+                            initial={{ scale: 0, rotate: -180 }}
+                            whileInView={{ scale: 1, rotate: 0 }}
+                              viewport={{ once: true }}
+                            whileHover={{ 
+                              scale: [1, 1.3, 1],
+                              rotate: [0, 180, 360],
+                            }}
+                            animate={{
+                              y: [0, -5, 0],
+                            }}
+                                transition={{ 
+                              delay: index * 0.15 + i * 0.1,
+                              type: "spring",
+                              stiffness: 200,
+                              y: {
+                                  duration: 2, 
+                                  repeat: Infinity, 
+                                delay: i * 0.2,
+                                ease: "easeInOut"
+                              }
+                                }}
+                          >
+                            <HiStar className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400 fill-current drop-shadow-lg" />
+                            </motion.div>
                       ))}
                     </div>
-                    <p className="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed italic">
-                      "{testimonial.content}"
-                    </p>
-                    <div className="border-t border-blue-200 pt-3 sm:pt-4">
-                      <p className={`font-semibold text-gray-900 text-sm sm:text-base ${headingFont}`}>{testimonial.name}</p>
-                      <p className="text-xs sm:text-sm text-gray-600">{testimonial.role}</p>
-                    </div>
-                  </motion.div>
-                ))}
+                      
+                      {/* Quote */}
+                      <motion.p 
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: index * 0.15 + 0.3 }}
+                        className="text-sm sm:text-base text-slate-700 mb-5 sm:mb-6 leading-relaxed italic font-medium relative z-10"
+                      >
+                        "{testimonial.content}"
+                      </motion.p>
+                      
+                      {/* Author Info */}
+                      <div className={`border-t-2 ${colors.divider} pt-4 sm:pt-5 relative z-10`}>
+                        <motion.p 
+                          initial={{ opacity: 0, x: -20 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: index * 0.15 + 0.4 }}
+                          className={`font-bold text-sm sm:text-base bg-gradient-to-r ${colors.nameGradient} bg-clip-text text-transparent mb-1 ${headingFont}`}
+                        >
+                          {testimonial.name}
+                        </motion.p>
+                        <motion.p 
+                          initial={{ opacity: 0, x: -20 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: index * 0.15 + 0.5 }}
+                          className="text-xs sm:text-sm text-slate-600 font-medium"
+                        >
+                          {testimonial.role}
+                        </motion.p>
+                        </div>
+                      
+                      {/* Decorative Elements */}
+                      <motion.div
+                        animate={{
+                          rotate: [0, 360],
+                          scale: [1, 1.2, 1],
+                        }}
+                        transition={{
+                          duration: 20,
+                          repeat: Infinity,
+                          ease: "linear"
+                        }}
+                        className={`absolute -bottom-10 -right-10 h-24 w-24 rounded-full bg-gradient-to-br ${colors.glow} blur-2xl opacity-30`}
+                      />
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section id="support" className="relative overflow-hidden py-12 sm:py-16 md:py-20 lg:py-24">
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900" />
-          <div className="absolute inset-0">
-            <div className="absolute -top-24 -left-24 h-56 w-56 rounded-full bg-sky-500/20 blur-3xl" />
-            <div className="absolute top-1/3 right-10 h-44 w-44 rounded-full bg-purple-500/25 blur-3xl" />
-            <div className="absolute bottom-0 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl" />
-          </div>
-
-          <div className="container relative mx-auto px-4 sm:px-6 md:px-8 lg:px-12 text-white">
-            <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:gap-10 md:gap-12 lg:flex-row lg:items-center">
+        {/* Contact & Support Section */}
+        <section id="support" className="relative overflow-hidden py-20 sm:py-24 md:py-28 lg:py-32 bg-gradient-to-br from-purple-50 via-indigo-50 to-blue-50">
+          {/* Animated Background Elements */}
+          <div className="absolute inset-0 overflow-hidden">
               <motion.div
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="flex-1 space-y-4 sm:space-y-5 md:space-y-6"
-              >
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 sm:px-4 md:px-5 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.3em] md:tracking-[0.35em] text-white">
-                  Contact & Support
-                  <HiSparkles className="h-3 w-3 sm:h-4 sm:w-4 text-amber-300" />
-                </span>
-                <h2 className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-white px-1 ${headingFont}`}>
-                  Enchanted help, right when you need it
-                </h2>
-                <p className="text-xs sm:text-sm md:text-base lg:text-lg text-slate-200/90 leading-relaxed px-1">
-                  Acceptopia's support guild blends expert coaches, proactive guides, and a vibrant community so you're never navigating the admissions adventure alone.
-                </p>
-                <div className="flex flex-wrap gap-2 sm:gap-3 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.28em] md:tracking-[0.32em] text-slate-200">
-                  <span className="rounded-full border border-white/20 bg-white/10 px-3 sm:px-4 py-1.5 sm:py-2 whitespace-nowrap">Response <span className="text-emerald-300">under 24h</span></span>
-                  <span className="rounded-full border border-white/20 bg-white/10 px-3 sm:px-4 py-1.5 sm:py-2 whitespace-nowrap">Human-first support</span>
-                  <span className="rounded-full border border-white/20 bg-white/10 px-3 sm:px-4 py-1.5 sm:py-2 whitespace-nowrap">Global time zones</span>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="flex-1 rounded-2xl sm:rounded-3xl lg:rounded-[34px] border border-white/15 bg-white/5 p-4 sm:p-6 md:p-8 shadow-2xl shadow-black/30 backdrop-blur-xl"
-              >
-                <div className="flex flex-col gap-4 sm:gap-5 md:gap-6 lg:gap-7">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 rounded-2xl sm:rounded-3xl border border-white/15 bg-white/10 px-4 sm:px-5 py-3 sm:py-4 shadow-inner shadow-black/20">
-                    <div className="flex items-center gap-2 sm:gap-3">
-                      <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-indigo-500 via-sky-500 to-purple-500 text-white shadow-lg shadow-indigo-900/40 flex-shrink-0">
-                        <HiShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className={`text-xs sm:text-sm font-semibold text-white ${headingFont}`}>Always-On Guidance</p>
-                        <p className="text-[10px] sm:text-xs text-slate-200 leading-relaxed">Coaches, mentors, and peers ready to help.</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.28em] text-slate-200 self-start sm:self-auto">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      Live
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
-                    {supportHighlights.slice(0, 2).map(({ id, title, description, icon: Icon, accent, cta, href }) => (
-                      <a
-                        key={id}
-                        href={href}
-                        className={`group relative flex flex-col gap-2.5 sm:gap-3 rounded-2xl sm:rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-5 shadow-xl shadow-black/20 transition-transform duration-300 hover:-translate-y-1 hover:border-white/30`}
-                        {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      >
-                        <div className={`absolute -top-16 right-0 h-32 w-32 rounded-full bg-gradient-to-br ${accent} blur-3xl opacity-60`} aria-hidden="true" />
-                        <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl sm:rounded-2xl bg-white/10 text-white shadow-md shadow-black/20 backdrop-blur-sm group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
-                          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
-                        </span>
-                        <h3 className={`text-sm sm:text-base font-semibold text-white ${headingFont}`}>{title}</h3>
-                        <p className="text-[11px] sm:text-xs text-slate-200 leading-relaxed">{description}</p>
-                        <span className="mt-auto inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-slate-200">
-                          {cta}
-                          <HiArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-
-                  {(() => {
-                    const CommunityIcon = supportHighlights[2].icon;
-                    return (
-                      <a
-                        href={supportHighlights[2].href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6 overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-gradient-to-r from-purple-500/20 via-indigo-500/25 to-sky-500/20 px-4 sm:px-5 md:px-6 py-4 sm:py-5 shadow-xl shadow-black/25 transition-transform duration-300 hover:-translate-y-1 hover:shadow-2xl"
-                      >
-                        <div className="absolute inset-0 opacity-40">
-                          <div className="absolute -left-10 top-0 h-32 w-32 rounded-full bg-purple-500/40 blur-3xl" />
-                          <div className="absolute right-0 bottom-0 h-40 w-40 rounded-full bg-sky-500/35 blur-3xl" />
-                        </div>
-                        <div className="relative flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
-                          <span className="inline-flex h-10 w-10 sm:h-11 sm:w-11 md:h-12 md:w-12 items-center justify-center rounded-2xl sm:rounded-3xl bg-white/20 text-white shadow-lg shadow-indigo-900/40 backdrop-blur flex-shrink-0">
-                            <CommunityIcon className="h-5 w-5 sm:h-6 sm:w-6" />
-                          </span>
-                          <div className="space-y-0.5 sm:space-y-1 min-w-0 flex-1">
-                            <p className={`text-xs sm:text-sm font-semibold text-white ${headingFont}`}>{supportHighlights[2].title}</p>
-                            <p className="text-[11px] sm:text-xs text-slate-100 leading-relaxed">{supportHighlights[2].description}</p>
-                          </div>
-                        </div>
-                        <span className="relative inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 overflow-hidden rounded-full bg-white/90 px-4 sm:px-5 py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.28em] md:tracking-[0.32em] text-slate-900 shadow-lg shadow-black/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl whitespace-nowrap self-stretch sm:self-auto">
-                          <span className="absolute inset-0 rounded-full border border-white/50" aria-hidden="true" />
-                          <span className="absolute inset-0 rounded-full bg-gradient-to-r from-sky-500/15 via-indigo-500/20 to-purple-500/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-                          <span className="relative">{supportHighlights[2].cta}</span>
-                          <span className="relative inline-flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 via-indigo-500 to-purple-500 text-white shadow-md shadow-indigo-500/40">
-                            <HiArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                          </span>
-                        </span>
-                      </a>
-                    );
-                  })()}
-                </div>
-              </motion.div>
+              animate={{
+                scale: [1, 1.3, 1],
+                rotate: [0, 90, 0],
+                x: [0, 50, 0],
+                y: [0, 30, 0],
+                opacity: [0.3, 0.6, 0.3],
+              }}
+              transition={{
+                duration: 15,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute top-0 left-0 h-96 w-96 rounded-full bg-gradient-to-br from-purple-400/40 via-pink-400/30 to-rose-400/40 blur-3xl"
+            />
+                  <motion.div
+              animate={{
+                scale: [1, 1.4, 1],
+                rotate: [0, -90, 0],
+                x: [0, -40, 0],
+                y: [0, -20, 0],
+                opacity: [0.25, 0.5, 0.25],
+              }}
+              transition={{
+                duration: 20,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute top-1/4 right-0 h-80 w-80 rounded-full bg-gradient-to-br from-blue-400/40 via-cyan-400/30 to-indigo-400/40 blur-3xl"
+                  />
+            <motion.div
+              animate={{
+                scale: [1, 1.2, 1],
+                rotate: [0, 45, 0],
+                x: [0, 30, 0],
+                y: [0, -30, 0],
+                opacity: [0.2, 0.45, 0.2],
+              }}
+                    transition={{ 
+                duration: 18,
+                      repeat: Infinity, 
+                      ease: "easeInOut" 
+                    }}
+              className="absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-gradient-to-br from-indigo-400/40 via-purple-400/30 to-violet-400/40 blur-3xl"
+            />
+                  <motion.div
+              animate={{
+                scale: [1, 1.5, 1],
+                rotate: [0, -45, 0],
+                opacity: [0.15, 0.35, 0.15],
+              }}
+              transition={{
+                duration: 22,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute bottom-1/4 right-1/4 h-72 w-72 rounded-full bg-gradient-to-br from-rose-400/30 via-pink-400/25 to-purple-400/30 blur-3xl"
+            />
             </div>
-          </div>
-        </section>
+          
+          {/* Floating Particles */}
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              animate={{
+                y: [0, -30, 0],
+                x: [0, Math.sin(i) * 20, 0],
+                opacity: [0.1, 0.3, 0.1],
+                scale: [1, 1.2, 1],
+              }}
+              transition={{
+                duration: 3 + i,
+                repeat: Infinity,
+                delay: i * 0.5,
+                ease: "easeInOut"
+              }}
+              className="absolute rounded-full"
+              style={{
+                left: `${10 + i * 15}%`,
+                top: `${20 + (i % 3) * 30}%`,
+                width: `${8 + (i % 3) * 4}px`,
+                height: `${8 + (i % 3) * 4}px`,
+                background: i % 2 === 0 
+                  ? 'linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.4))'
+                  : 'linear-gradient(135deg, rgba(236, 72, 153, 0.4), rgba(139, 92, 246, 0.4))',
+              }}
+            />
+          ))}
 
-        {/* CTA Section */}
-        <section className="py-12 sm:py-16 md:py-20 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/10 to-transparent"></div>
-          <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-            <div className="max-w-4xl mx-auto text-center">
+          <div className="container relative mx-auto px-4 sm:px-6 md:px-8 lg:px-12 z-10">
+            {/* Section Header */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
+              className="text-center mb-12 sm:mb-16 md:mb-20 max-w-4xl mx-auto"
+            >
+              <motion.span
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                whileHover={{ scale: 1.05 }}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-100 via-pink-100 to-blue-100 border-2 border-purple-200/50 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-purple-700 mb-6 shadow-lg backdrop-blur-sm"
               >
-                <h2 className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 px-2 ${headingFont}`}>
-                  Ready to Start Your Journey?
-                </h2>
-                <p className="text-base sm:text-lg md:text-xl text-white/90 mb-6 sm:mb-8 max-w-2xl mx-auto px-4">
-                  Join thousands of students who are already on their path to college acceptance. Start earning XP today!
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
-                  <Link to="/dashboard" className="w-full sm:w-auto">
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white text-blue-600 font-semibold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-white/50 text-base sm:text-lg flex items-center justify-center gap-2 mx-auto sm:mx-0"
-                    >
-                      Get Started Free
-                      <HiArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </motion.button>
-                  </Link>
-                </div>
+                <motion.div
+                  animate={{ rotate: [0, 360] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                >
+                  <HiSparkles className="h-4 w-4 text-purple-600" />
               </motion.div>
+                Contact & Support
+              </motion.span>
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent ${headingFont}`}
+              >
+                Expert Support When You Need It
+              </motion.h2>
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="text-lg sm:text-xl md:text-2xl text-slate-700 leading-relaxed max-w-3xl mx-auto font-medium"
+              >
+                Our dedicated support team combines expert guidance, personalized coaching, and a thriving community to ensure your success.
+              </motion.p>
+              
+              {/* Key Features */}
+                  <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                transition={{ delay: 0.3 }}
+                className="flex flex-wrap justify-center gap-4 mt-10"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.1, y: -3 }}
+                  className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-50 to-green-50 border-2 border-emerald-200 rounded-xl shadow-md hover:shadow-lg transition-all"
+                >
+                  <motion.div
+                    animate={{ scale: [1, 1.3, 1], opacity: [1, 0.7, 1] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-500"
+                  />
+                  <span className="text-sm font-bold text-emerald-700">24h Response Time</span>
+                  </motion.div>
+                <motion.div
+                  whileHover={{ scale: 1.1, y: -3 }}
+                  className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-xl shadow-md hover:shadow-lg transition-all"
+                >
+                  <motion.div
+                    animate={{ scale: [1, 1.3, 1], opacity: [1, 0.7, 1] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
+                    className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500"
+                  />
+                  <span className="text-sm font-bold text-blue-700">Human Support</span>
+                </motion.div>
+                <motion.div
+                  whileHover={{ scale: 1.1, y: -3 }}
+                  className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-50 to-purple-50 border-2 border-indigo-200 rounded-xl shadow-md hover:shadow-lg transition-all"
+                >
+                  <motion.div
+                    animate={{ scale: [1, 1.3, 1], opacity: [1, 0.7, 1] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: 0.6 }}
+                    className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500"
+                  />
+                  <span className="text-sm font-bold text-indigo-700">Global Coverage</span>
+                </motion.div>
+              </motion.div>
+            </motion.div>
+
+            {/* Support Cards Grid */}
+            <div className="max-w-7xl mx-auto">
+              {/* Always-On Guidance Banner */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                whileHover={{ y: -5, scale: 1.01 }}
+                className="group relative mb-8 rounded-2xl border-2 border-purple-200/50 bg-gradient-to-r from-purple-100/80 via-indigo-100/80 to-blue-100/80 backdrop-blur-xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all overflow-hidden"
+              >
+                {/* Shimmer Effect */}
+                <motion.div
+                  className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
+                  style={{
+                    background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent)',
+                  }}
+                />
+                
+                {/* Animated Background Glow */}
+                  <motion.div
+                  animate={{
+                    scale: [1, 1.2, 1],
+                    opacity: [0.3, 0.5, 0.3],
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                  className="absolute inset-0 bg-gradient-to-r from-purple-400/20 via-indigo-400/20 to-blue-400/20 blur-2xl"
+                />
+                
+                <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <motion.div
+                      whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.1 }}
+                      transition={{ duration: 0.5 }}
+                      className="flex-shrink-0 h-14 w-14 rounded-xl bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-600 flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-all"
+                    >
+                      <HiShieldCheck className="h-7 w-7 text-white" />
+                    </motion.div>
+                    <div>
+                      <h3 className={`text-xl font-bold bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-700 bg-clip-text text-transparent mb-1 ${headingFont}`}>
+                        Always-On Guidance
+                      </h3>
+                      <p className="text-slate-700 text-sm font-medium">Coaches, mentors, and peers ready to help you succeed</p>
+                    </div>
+                    </div>
+                  <motion.div
+                    whileHover={{ scale: 1.1 }}
+                    className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-50 to-green-50 border-2 border-emerald-300 rounded-xl shadow-md"
+                  >
+                    <motion.div
+                      animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                      className="h-3 w-3 rounded-full bg-gradient-to-r from-emerald-500 to-green-500 shadow-lg"
+                    />
+                    <span className="text-sm font-bold text-emerald-700">Live Now</span>
+                  </motion.div>
+              </div>
+              </motion.div>
+
+              {/* Support Options Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+                {supportHighlights.slice(0, 2).map(({ id, title, description, icon: Icon, cta, href }, index) => {
+                  const colors = [
+                    { bg: 'from-emerald-500 via-teal-500 to-cyan-500', text: 'text-emerald-600', border: 'border-emerald-200', hover: 'hover:border-emerald-300', glow: 'from-emerald-400/30 via-teal-400/20 to-cyan-400/30' },
+                    { bg: 'from-blue-500 via-indigo-500 to-purple-500', text: 'text-blue-600', border: 'border-blue-200', hover: 'hover:border-blue-300', glow: 'from-blue-400/30 via-indigo-400/20 to-purple-400/30' },
+                  ];
+                  const colorScheme = colors[index];
+                  
+                  return (
+                    <motion.a
+                      key={id}
+                      href={href}
+                      initial={{ opacity: 0, y: 30, rotateY: -15 }}
+                      whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
+                viewport={{ once: true }}
+                      transition={{ delay: index * 0.15, type: "spring", stiffness: 100 }}
+                      whileHover={{ y: -8, rotateY: 2, scale: 1.02 }}
+                      className="group relative flex flex-col rounded-2xl border-2 bg-white/90 backdrop-blur-sm p-6 sm:p-8 shadow-lg hover:shadow-2xl transition-all overflow-hidden"
+                      style={{ perspective: '1000px' }}
+                      {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      {/* Animated Background Glow */}
+                      <motion.div
+                        animate={{
+                          scale: [1, 1.3, 1],
+                          opacity: [0.2, 0.4, 0.2],
+                          rotate: [0, 180, 360],
+                        }}
+                        transition={{
+                          duration: 8,
+                          repeat: Infinity,
+                          ease: "linear"
+                        }}
+                        className={`absolute -top-20 -right-20 h-40 w-40 rounded-full bg-gradient-to-br ${colorScheme.glow} blur-3xl`}
+                      />
+                      
+                      {/* Shimmer Effect */}
+              <motion.div
+                        className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
+                        style={{
+                          background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent)',
+                        }}
+                      />
+                      
+                      <div className="relative z-10 flex items-start gap-4 mb-4">
+                        <motion.div
+                          whileHover={{ rotate: [0, -15, 15, -15, 0], scale: 1.15 }}
+                          transition={{ duration: 0.5 }}
+                          className={`flex-shrink-0 h-14 w-14 rounded-xl bg-gradient-to-br ${colorScheme.bg} flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-all`}
+                        >
+                          <Icon className="h-7 w-7 text-white" />
+                        </motion.div>
+                        <div className="flex-1">
+                          <h3 className={`text-lg font-bold bg-gradient-to-r ${colorScheme.bg} bg-clip-text text-transparent mb-2 ${headingFont}`}>
+                            {title}
+                          </h3>
+                          <p className="text-sm text-slate-600 leading-relaxed font-medium">{description}</p>
+                      </div>
+                    </div>
+                      <div className="mt-auto pt-4 border-t border-slate-200 relative z-10">
+                        <motion.span
+                          whileHover={{ x: 5 }}
+                          className={`inline-flex items-center gap-2 text-sm font-bold ${colorScheme.text} group-hover:scale-105 transition-all`}
+                        >
+                          {cta}
+                          <motion.div
+                            animate={{ x: [0, 4, 0] }}
+                            transition={{ duration: 1.5, repeat: Infinity }}
+                          >
+                            <HiArrowRight className="h-4 w-4" />
+                          </motion.div>
+                        </motion.span>
+                      </div>
+                    </motion.a>
+                  );
+                })}
+                  </div>
+
+              {/* Community Card - Full Width */}
+                  {(() => {
+                    const CommunityIcon = supportHighlights[2].icon;
+                    return (
+                  <motion.a
+                        href={supportHighlights[2].href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3, type: "spring", stiffness: 100 }}
+                    whileHover={{ y: -6, scale: 1.01 }}
+                    className="group relative flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl border-2 border-purple-200/50 bg-gradient-to-r from-purple-100/90 via-pink-100/90 to-rose-100/90 backdrop-blur-xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all overflow-hidden"
+                  >
+                    {/* Animated Background Elements */}
+                    <motion.div
+                      animate={{
+                        scale: [1, 1.4, 1],
+                        rotate: [0, 90, 0],
+                        opacity: [0.2, 0.4, 0.2],
+                      }}
+                      transition={{
+                        duration: 6,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                      className="absolute -left-10 top-0 h-32 w-32 rounded-full bg-gradient-to-br from-purple-400/40 via-pink-400/30 to-rose-400/40 blur-2xl"
+                    />
+                    <motion.div
+                      animate={{
+                        scale: [1, 1.3, 1],
+                        rotate: [0, -90, 0],
+                        opacity: [0.2, 0.35, 0.2],
+                      }}
+                      transition={{
+                        duration: 8,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                      className="absolute -right-10 bottom-0 h-40 w-40 rounded-full bg-gradient-to-br from-indigo-400/40 via-purple-400/30 to-pink-400/40 blur-2xl"
+                    />
+
+                    {/* Shimmer Effect */}
+              <motion.div
+                      className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
+                      style={{
+                        background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent)',
+                      }}
+                    />
+                    
+                    <div className="relative z-10 flex items-center gap-5 flex-1">
+                      <motion.div
+                        whileHover={{ rotate: [0, -15, 15, -15, 0], scale: 1.15 }}
+                        transition={{ duration: 0.5 }}
+                        className="flex-shrink-0 h-16 w-16 rounded-xl bg-gradient-to-br from-purple-600 via-pink-600 to-rose-600 flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-all"
+                      >
+                        <CommunityIcon className="h-8 w-8 text-white" />
+                      </motion.div>
+                      <div>
+                        <h3 className={`text-xl font-bold bg-gradient-to-r from-purple-700 via-pink-700 to-rose-700 bg-clip-text text-transparent mb-1 ${headingFont}`}>
+                          {supportHighlights[2].title}
+                        </h3>
+                        <p className="text-sm text-slate-700 font-medium">{supportHighlights[2].description}</p>
+                      </div>
+                    </div>
+                    <motion.button
+                      whileHover={{ scale: 1.1, x: 5 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="relative z-10 px-8 py-4 bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center gap-2 whitespace-nowrap overflow-hidden group/btn"
+                    >
+                      <motion.div
+                        animate={{
+                          x: ['-100%', '100%'],
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "linear"
+                        }}
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                      />
+                      <span className="relative z-10">{supportHighlights[2].cta}</span>
+                      <motion.div
+                        animate={{ x: [0, 5, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity }}
+                        className="relative z-10"
+                      >
+                        <HiArrowRight className="h-5 w-5" />
+                      </motion.div>
+                    </motion.button>
+                  </motion.a>
+                );
+              })()}
             </div>
           </div>
         </section>

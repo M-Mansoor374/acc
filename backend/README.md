@@ -1,105 +1,216 @@
-# Backend API - To Be Implemented
+# MERN Authentication Backend
 
-This folder is ready for your backend API implementation.
+A complete authentication system for MERN stack applications using Node.js, Express, MongoDB, and JWT.
 
-## 🎯 Recommended Setup
+## Features
 
-### Option 1: Node.js + Express
-```bash
-npm init -y
-npm install express cors dotenv
-npm install -D nodemon typescript @types/node @types/express
+- ✅ User registration (signup)
+- ✅ User login
+- ✅ JWT-based authentication
+- ✅ Password hashing with bcrypt
+- ✅ Protected routes middleware
+- ✅ User profile with XP, streak, and medals
+- ✅ Input validation
+- ✅ Error handling
+
+## Project Structure
+
+```
+backend/
+├── controllers/
+│   └── authController.js       # Auth logic (signup, login)
+├── middleware/
+│   └── authMiddleware.js       # JWT verification middleware
+├── models/
+│   └── User.js                 # User schema
+├── routes/
+│   └── authRoutes.js           # Auth routes
+├── utils/
+│   └── generateToken.js        # JWT token generator
+├── .env.example                # Environment variables template
+├── .gitignore
+├── package.json
+├── server.js                   # Main server file
+└── README.md
 ```
 
-### Option 2: Python + FastAPI
+## Installation
+
+1. **Install dependencies:**
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install fastapi uvicorn python-dotenv
+npm install
 ```
 
-### Option 3: Java + Spring Boot
-Use Spring Initializr: https://start.spring.io/
-
-### Option 4: Go
+2. **Setup environment variables:**
 ```bash
-go mod init acceptopia-backend
-go get github.com/gin-gonic/gin
+cp .env.example .env
 ```
 
-## 📋 Required API Endpoints
-
-### Authentication
-- `POST /api/auth/login` - User login
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/logout` - User logout
-- `POST /api/admin/login` - Admin login
-
-### Users
-- `GET /api/users` - List all users (admin)
-- `GET /api/users/:id` - Get user details
-- `PUT /api/users/:id` - Update user
-- `DELETE /api/users/:id` - Delete user (admin)
-
-### Resources
-- `GET /api/resources` - List resources
-- `POST /api/resources` - Create resource (admin)
-- `PUT /api/resources/:id` - Update resource (admin)
-- `DELETE /api/resources/:id` - Delete resource (admin)
-
-### Simulations
-- `GET /api/simulations` - List simulations
-- `POST /api/simulations` - Create simulation (admin)
-- `GET /api/simulations/:id` - Get simulation details
-
-### Analytics
-- `GET /api/analytics/overview` - Dashboard stats (admin)
-- `GET /api/analytics/users` - User analytics (admin)
-
-### Announcements
-- `GET /api/announcements` - List announcements
-- `POST /api/announcements` - Create announcement (admin)
-
-## 🔐 Security Requirements
-
-- [ ] JWT token-based authentication
-- [ ] Password hashing (bcrypt/argon2)
-- [ ] Rate limiting
-- [ ] CORS configuration
-- [ ] Input validation
-- [ ] SQL injection prevention
-- [ ] XSS protection
-
-## 🗄️ Database
-
-Choose your database:
-- **PostgreSQL** (Recommended for production)
-- **MongoDB** (NoSQL option)
-- **MySQL** (Traditional relational)
-- **SQLite** (Development/small scale)
-
-## 📦 Environment Variables
-
-Create `.env` file:
+Edit `.env` and add your configuration:
 ```env
-PORT=3000
-DATABASE_URL=your_database_connection_string
-JWT_SECRET=your_secret_key
-FRONTEND_URL=http://localhost:5173
-ADMIN_PORTAL_URL=http://localhost:5174
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/mern-auth
+JWT_SECRET=your-super-secret-jwt-key
 ```
 
-## 🚀 Getting Started
+3. **Start MongoDB:**
+Make sure MongoDB is running on your system.
 
-1. Choose your tech stack
-2. Initialize your project
-3. Install dependencies
-4. Set up database
-5. Create API endpoints
-6. Test with frontend
-7. Deploy
+4. **Run the server:**
+```bash
+# Development mode with nodemon
+npm run dev
 
----
+# Production mode
+npm start
+```
 
-**Start building your backend here!** 💻
+## API Endpoints
+
+### Authentication Routes
+
+#### 1. Register User (Signup)
+```http
+POST /api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123"
+}
+```
+
+**Success Response (201):**
+```json
+{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "_id": "65a1b2c3d4e5f6g7h8i9j0k1",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "avatar": null,
+    "provider": "local",
+    "xp": 0,
+    "streak": 0,
+    "medals": []
+  }
+}
+```
+
+#### 2. Login User
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+```
+
+**Success Response (200):**
+```json
+{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "_id": "65a1b2c3d4e5f6g7h8i9j0k1",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "avatar": null,
+    "provider": "local",
+    "xp": 0,
+    "streak": 0,
+    "medals": []
+  }
+}
+```
+
+### Error Responses
+
+```json
+{
+  "success": false,
+  "message": "Error message here"
+}
+```
+
+## Using Protected Routes
+
+To protect routes, use the `protect` middleware:
+
+```javascript
+const { protect } = require('./middleware/authMiddleware');
+
+// Example protected route
+router.get('/profile', protect, async (req, res) => {
+  res.json({
+    success: true,
+    user: req.user
+  });
+});
+```
+
+**Making authenticated requests:**
+```http
+GET /api/profile
+Authorization: Bearer <your-jwt-token>
+```
+
+## User Schema
+
+```javascript
+{
+  name: String (required),
+  email: String (required, unique),
+  password: String (required, hashed),
+  avatar: String (default: null),
+  provider: String (default: "local"),
+  xp: Number (default: 0),
+  streak: Number (default: 0),
+  medals: Array (default: []),
+  createdAt: Date (auto),
+  updatedAt: Date (auto)
+}
+```
+
+## Security Features
+
+- ✅ Password hashing with bcrypt (10 salt rounds)
+- ✅ JWT tokens expire in 7 days
+- ✅ Password field not returned by default
+- ✅ Email validation
+- ✅ Input sanitization
+- ✅ Error messages don't expose sensitive information
+
+## Environment Variables
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `PORT` | Server port | `5000` |
+| `MONGODB_URI` | MongoDB connection string | `mongodb://localhost:27017/mern-auth` |
+| `JWT_SECRET` | Secret key for JWT signing | `your-secret-key` |
+
+## Error Handling
+
+All endpoints return consistent error responses:
+
+- **400** - Bad Request (validation errors)
+- **401** - Unauthorized (invalid credentials/token)
+- **404** - Not Found
+- **500** - Internal Server Error
+
+## Testing
+
+You can test the API using:
+- Postman
+- cURL
+- Thunder Client (VS Code extension)
+- REST Client (VS Code extension)
+
+## License
+
+ISC
 

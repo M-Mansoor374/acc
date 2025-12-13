@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { IoEyeOffOutline, IoEyeOutline } from 'react-icons/io5';
 import { HiCheckCircle } from 'react-icons/hi';
 import GuestHeader from '../components/GuestHeader';
+import portalImage from '../assets/portal.png';
 
 const inputBaseClasses =
   'w-full rounded-[18px] sm:rounded-[20px] md:rounded-[22px] bg-white/95 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-slate-700 shadow-lg shadow-sky-900/5 outline-none transition focus:shadow-sky-500/25 focus:ring-0';
@@ -11,7 +12,7 @@ const inputBaseClasses =
 const PortalPageComponent = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [credentials, setCredentials] = useState({ username: '', password: '' });
+  const [credentials, setCredentials] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -29,42 +30,61 @@ const PortalPageComponent = () => {
   }, []);
 
   const isDisabled = useMemo(
-    () => isSubmitting || credentials.username.trim() === '' || credentials.password.trim() === '',
-    [credentials.password, credentials.username, isSubmitting],
+    () => isSubmitting || credentials.email.trim() === '' || credentials.password.trim() === '',
+    [credentials.password, credentials.email, isSubmitting],
   );
 
   const handleSubmit = useCallback(
-    (event) => {
+    async (event) => {
       event.preventDefault();
       setError('');
+      
       if (isDisabled) {
-        setError('Please enter both username and password.');
+        setError('Please enter both email and password.');
         return;
       }
       
       setIsSubmitting(true);
       
-      // Regular user login
-      window.setTimeout(() => {
-        sessionStorage.setItem('acceptopia-authenticated', 'true');
-        // Ensure role is not admin for regular users
-        sessionStorage.removeItem('acceptopia-role');
+      try {
+        // Import API service dynamically
+        const { apiService } = await import('../services/api');
+        const { setAuthData } = await import('../utils/auth');
+        
+        // Send login request to backend
+        const response = await apiService.login({
+          email: credentials.email,
+          password: credentials.password,
+        });
+        
+        // Store token and user data
+        setAuthData(response.token, response.user);
+        
         setIsSubmitting(false);
         setIsSuccess(true);
+        
         // Show success animation then redirect
         window.setTimeout(() => {
           navigate(from, { replace: true });
         }, 800);
-      }, 700);
+      } catch (error) {
+        console.error('Login error:', error);
+        setIsSubmitting(false);
+        setError(error.message || 'Invalid email or password. Please try again.');
+      }
     },
     [isDisabled, navigate, from, credentials],
   );
 
   useEffect(() => {
-    if (sessionStorage.getItem('acceptopia-authenticated') === 'true') {
-      // If already authenticated, redirect to the page they were trying to access, or dashboard
-      navigate(from, { replace: true });
-    }
+    // Check if user is already authenticated
+    const checkAuth = async () => {
+      const { isAuthenticated } = await import('../utils/auth');
+      if (isAuthenticated()) {
+        navigate(from, { replace: true });
+      }
+    };
+    checkAuth();
   }, [navigate, from]);
   const togglePasswordVisibility = useCallback(() => {
     setIsPasswordVisible((prev) => !prev);
@@ -99,22 +119,31 @@ const PortalPageComponent = () => {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-sky-50">
+    <div className="flex min-h-screen flex-col">
       <GuestHeader />
-      <main className="flex flex-1 flex-col bg-gradient-to-br from-sky-50 via-white to-sky-100">
-        <section className="relative flex flex-1 items-center justify-center px-3 sm:px-4 md:px-6 lg:px-12 py-8 sm:py-12 md:py-16">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(14,165,233,0.18),transparent_55%)]" />
+      <main className="flex flex-1 flex-col">
+        <section 
+          className="relative flex flex-1 items-center justify-center px-3 sm:px-4 md:px-6 lg:px-12 py-8 sm:py-12 md:py-16"
+          style={{
+            backgroundImage: `url(${portalImage})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+          }}
+        >
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/30" />
+          <div className="pointer-events-none absolute inset-0 bg-white/10 backdrop-blur-[0.5px]" />
 
           <div className="relative w-full max-w-xl [perspective:1600px]">
-            <div className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-sky-200/60 via-transparent to-sky-400/40 blur-3xl" aria-hidden="true" />
+            <div className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-sky-300/30 via-transparent to-purple-300/30 blur-3xl" aria-hidden="true" />
             <div
-              className="relative flex min-h-[28rem] sm:min-h-[32rem] md:min-h-[36rem] flex-col justify-center gap-6 sm:gap-8 md:gap-10 rounded-2xl sm:rounded-3xl md:rounded-[34px] bg-gradient-to-br from-sky-400/70 via-indigo-400/60 to-purple-400/70 p-[1px] shadow-2xl shadow-sky-200/70 transition-all duration-700 ease-out [transform-style:preserve-3d] [transform:rotateY(0deg)]"
+              className="relative flex min-h-[28rem] sm:min-h-[32rem] md:min-h-[36rem] flex-col justify-center gap-6 sm:gap-8 md:gap-10 rounded-2xl sm:rounded-3xl md:rounded-[34px] bg-gradient-to-br from-white/40 via-white/30 to-white/40 p-[1px] shadow-2xl shadow-black/20 transition-all duration-700 ease-out [transform-style:preserve-3d] [transform:rotateY(0deg)] backdrop-blur-sm"
               style={outerShellStyle}
             >
-              <div className="pointer-events-none absolute -top-12 right-12 hidden h-28 w-28 rounded-full bg-cyan-400/60 blur-3xl sm:block" aria-hidden="true" />
-              <div className="pointer-events-none absolute -bottom-14 left-10 hidden h-32 w-32 rounded-full bg-purple-500/50 blur-[120px] sm:block" aria-hidden="true" />
+              <div className="pointer-events-none absolute -top-12 right-12 hidden h-28 w-28 rounded-full bg-cyan-400/30 blur-3xl sm:block" aria-hidden="true" />
+              <div className="pointer-events-none absolute -bottom-14 left-10 hidden h-32 w-32 rounded-full bg-purple-500/30 blur-[120px] sm:block" aria-hidden="true" />
               <div
-                className="relative flex min-h-[27.5rem] sm:min-h-[31.5rem] md:min-h-[35.5rem] flex-col justify-between gap-6 sm:gap-7 md:gap-8 rounded-2xl sm:rounded-3xl md:rounded-[32px] border border-white/20 bg-white/90 p-5 sm:p-8 md:p-10 lg:p-14 backdrop-blur-xl transition-all duration-500 ease-out [transform-style:preserve-3d] [transform:translateZ(0px)]"
+                className="relative flex min-h-[27.5rem] sm:min-h-[31.5rem] md:min-h-[35.5rem] flex-col justify-between gap-6 sm:gap-7 md:gap-8 rounded-2xl sm:rounded-3xl md:rounded-[32px] border border-white/40 bg-white/75 p-5 sm:p-8 md:p-10 lg:p-14 backdrop-blur-md transition-all duration-500 ease-out [transform-style:preserve-3d] [transform:translateZ(0px)] shadow-lg"
                 style={innerShellStyle}
               >
                 <motion.div 
@@ -129,7 +158,7 @@ const PortalPageComponent = () => {
                 </motion.div>
                 <motion.form
                   onSubmit={handleSubmit}
-                  className="flex flex-col gap-5 sm:gap-6 md:gap-7 rounded-2xl sm:rounded-3xl border border-sky-100/50 bg-white/95 p-5 sm:p-6 md:p-8 shadow-inner shadow-sky-200/60 backdrop-blur"
+                  className="flex flex-col gap-5 sm:gap-6 md:gap-7 rounded-2xl sm:rounded-3xl border border-white/60 bg-white/85 p-5 sm:p-6 md:p-8 shadow-xl shadow-black/10 backdrop-blur-sm"
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
@@ -140,21 +169,21 @@ const PortalPageComponent = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.4, delay: 0.3 }}
                   >
-                    <label className="text-xs sm:text-sm font-semibold text-slate-600" htmlFor="username">
-                      Username
+                    <label className="text-xs sm:text-sm font-semibold text-slate-700" htmlFor="email">
+                      Email
                     </label>
-                    <div className={`rounded-[20px] sm:rounded-[24px] md:rounded-[26px] bg-gradient-to-r from-sky-200 via-indigo-200 to-purple-200 p-[1px] shadow-inner shadow-sky-300/40 transition-all duration-300 ${focusedField === 'username' ? 'ring-2 ring-sky-400 ring-offset-2' : ''}`}>
+                    <div className={`rounded-[20px] sm:rounded-[24px] md:rounded-[26px] bg-gradient-to-r from-sky-300/60 via-indigo-300/60 to-purple-300/60 p-[1px] shadow-lg shadow-sky-300/30 transition-all duration-300 ${focusedField === 'email' ? 'ring-2 ring-sky-500 ring-offset-2 shadow-xl shadow-sky-400/50' : ''}`}>
                       <input
-                        id="username"
-                        type="text"
-                        name="username"
-                        value={credentials.username}
+                        id="email"
+                        type="email"
+                        name="email"
+                        value={credentials.email}
                         onChange={handleChange}
-                        onFocus={() => setFocusedField('username')}
+                        onFocus={() => setFocusedField('email')}
                         onBlur={() => setFocusedField(null)}
-                        autoComplete="username"
+                        autoComplete="email"
                         className={inputBaseClasses}
-                        placeholder="Enter your username"
+                        placeholder="Enter your email"
                       />
                     </div>
                   </motion.div>
@@ -164,10 +193,10 @@ const PortalPageComponent = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.4, delay: 0.4 }}
                   >
-                    <label className="text-xs sm:text-sm font-semibold text-slate-600" htmlFor="password">
+                    <label className="text-xs sm:text-sm font-semibold text-slate-700" htmlFor="password">
                       Password
                     </label>
-                    <div className={`rounded-[20px] sm:rounded-[24px] md:rounded-[26px] bg-gradient-to-r from-purple-200 via-sky-200 to-indigo-200 p-[1px] shadow-inner shadow-purple-300/40 transition-all duration-300 ${focusedField === 'password' ? 'ring-2 ring-purple-400 ring-offset-2' : ''}`}>
+                    <div className={`rounded-[20px] sm:rounded-[24px] md:rounded-[26px] bg-gradient-to-r from-purple-300/60 via-sky-300/60 to-indigo-300/60 p-[1px] shadow-lg shadow-purple-300/30 transition-all duration-300 ${focusedField === 'password' ? 'ring-2 ring-purple-500 ring-offset-2 shadow-xl shadow-purple-400/50' : ''}`}>
                       <div className="relative flex items-center rounded-[18px] sm:rounded-[22px] md:rounded-[24px] bg-white/95">
                         <input
                           id="password"
@@ -268,7 +297,7 @@ const PortalPageComponent = () => {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.5, delay: 0.6 }}
                 >
-                  <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-slate-200/60 bg-white/70 px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-medium text-slate-500 shadow-sm shadow-sky-100/50 backdrop-blur">
+                  <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/50 bg-white/80 px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-medium text-slate-700 shadow-lg shadow-black/10 backdrop-blur-sm">
                     Secure campus gateway
                     <motion.span 
                       className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-sky-400"
@@ -280,7 +309,7 @@ const PortalPageComponent = () => {
                   <motion.button
                     type="button"
                     onClick={handleFlipToSignup}
-                    className="inline-flex items-center justify-center rounded-full bg-white/80 px-4 sm:px-5 md:px-6 py-2.5 sm:py-3 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] md:tracking-[0.3em] text-sky-600 shadow-lg shadow-sky-200/60 transition-all duration-300 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 text-center"
+                    className="inline-flex items-center justify-center rounded-full bg-white/85 px-4 sm:px-5 md:px-6 py-2.5 sm:py-3 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] md:tracking-[0.3em] text-sky-700 shadow-lg shadow-black/15 transition-all duration-300 hover:bg-white hover:shadow-xl hover:shadow-black/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 text-center backdrop-blur-sm"
                     whileHover={{ y: -3, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >

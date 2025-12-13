@@ -1,17 +1,21 @@
-import jwt from 'jsonwebtoken';
-import User from '../models/User.js';
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 
-// Protect routes - Verify JWT Token
-export const authMiddleware = async (req, res, next) => {
+/**
+ * Protect routes - verify JWT token
+ * @desc    Middleware to authenticate user via JWT
+ * @access  Protected routes
+ */
+const protect = async (req, res, next) => {
+  let token;
+
   try {
-    // Get token from header
-    let token;
-
-    // Check if authorization header exists and starts with 'Bearer'
+    // Check if Authorization header exists and starts with 'Bearer'
     if (
       req.headers.authorization &&
       req.headers.authorization.startsWith('Bearer')
     ) {
+      // Extract token from header
       token = req.headers.authorization.split(' ')[1];
     }
 
@@ -19,64 +23,49 @@ export const authMiddleware = async (req, res, next) => {
     if (!token) {
       return res.status(401).json({
         success: false,
-        message: 'Not authorized. Please login to access this route.',
+        message: 'Not authorized, no token provided',
       });
     }
 
-    try {
-      // Verify token
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    // Verify token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-      // Get user from token (exclude password)
-      req.user = await User.findById(decoded.id).select('-password');
+    // Get user from token (exclude password)
+    const user = await User.findById(decoded.id).select('-password');
 
-      if (!req.user) {
-        return res.status(401).json({
-          success: false,
-          message: 'User not found. Invalid token.',
-        });
-      }
-
-      next();
-    } catch (error) {
+    if (!user) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid or expired token. Please login again.',
+        message: 'Not authorized, user not found',
       });
     }
+
+    // Attach user to request object
+    req.user = user;
+    next();
   } catch (error) {
-    console.error('Auth Middleware Error:', error);
-    return res.status(500).json({
+    console.error('Error in auth middleware:', error);
+
+    if (error.name === 'JsonWebTokenError') {
+      return res.status(401).json({
+        success: false,
+        message: 'Not authorized, invalid token',
+      });
+    }
+
+    if (error.name === 'TokenExpiredError') {
+      return res.status(401).json({
+        success: false,
+        message: 'Not authorized, token expired',
+      });
+    }
+
+    res.status(401).json({
       success: false,
-      message: 'Server error in authentication',
+      message: 'Not authorized',
     });
   }
 };
 
-// Authorize specific roles
-export const authorizeRoles = (...roles) => {
-  return (req, res, next) => {
-    if (!req.user) {
-      return res.status(401).json({
-        success: false,
-        message: 'User not authenticated',
-      });
-    }
-
-    if (!roles.includes(req.user.role)) {
-      return res.status(403).json({
-        success: false,
-        message: `Access denied. This route is restricted to ${roles.join(', ')} only.`,
-      });
-    }
-
-    next();
-  };
-};
-
-// Optional: Check if user is admin
-export const isAdmin = authorizeRoles('admin');
-
-// Optional: Check if user is teacher or admin
-export const isTeacherOrAdmin = authorizeRoles('teacher', 'admin');
+module.exports = { protect };
 

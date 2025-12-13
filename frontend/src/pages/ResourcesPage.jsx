@@ -1,10 +1,15 @@
-import React, { memo, useMemo, useState } from 'react';
+import React, { memo, useMemo, useState, useEffect, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import UserHeader from '../components/UserHeader';
 import Footer from '../components/Footer';
 import { ResourceCard } from '../components/resources/ResourceCard';
 import { FeaturedResource } from '../components/resources/FeaturedResource';
-import { resourceCategories, resources } from '../data/resources';
+// Resource categories - will be dynamically generated from API data
+const baseResourceCategories = [
+  { id: 'all', label: 'All Resources' },
+  { id: 'featured', label: 'Featured' },
+];
+import { getResources } from '../services/api';
 
 const sortResources = (items, option) => {
   const sorted = [...items];
@@ -22,9 +27,62 @@ const sortResources = (items, option) => {
 };
 
 const ResourcesPageComponent = () => {
+  const [resources, setResources] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOption, setSortOption] = useState('recent');
+
+  // Fetch resources from API
+  const fetchResources = useCallback(async () => {
+    try {
+      setLoading(true);
+      const params = {};
+      if (activeCategory !== 'all' && activeCategory !== 'featured') {
+        params.category = activeCategory;
+      }
+      if (searchQuery.trim()) {
+        params.search = searchQuery.trim();
+      }
+
+      const response = await getResources(params);
+      if (response?.success && response?.data) {
+        setResources(response.data);
+      } else {
+        setResources([]);
+      }
+    } catch (error) {
+      console.error('Failed to fetch resources:', error);
+      setResources([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [activeCategory, searchQuery]);
+
+  useEffect(() => {
+    fetchResources();
+  }, [fetchResources]);
+
+  // Generate categories dynamically from resources
+  const resourceCategories = useMemo(() => {
+    const categories = new Set(resources.map(r => r.category).filter(Boolean));
+    const categoryMap = {
+      'articles': 'Articles',
+      'tools': 'Tools',
+      'guides': 'Guides',
+      'community': 'Community',
+      'templates': 'Templates',
+      'videos': 'Videos',
+      'pdfs': 'PDFs',
+    };
+    
+    const dynamicCategories = Array.from(categories).map(cat => ({
+      id: cat,
+      label: categoryMap[cat] || cat.charAt(0).toUpperCase() + cat.slice(1),
+    }));
+    
+    return [...baseResourceCategories, ...dynamicCategories];
+  }, [resources]);
 
   const metrics = useMemo(() => {
     const total = resources.length;
@@ -45,11 +103,11 @@ const ResourcesPageComponent = () => {
       { label: 'Avg. Engagement', value: `${averageEngagement}%` },
       { label: 'Premium Guides', value: guides },
     ];
-  }, []);
+  }, [resources]);
 
   const featuredResources = useMemo(
     () => resources.filter((resource) => resource.isFeatured),
-    [],
+    [resources],
   );
 
   const primaryFeatured = useMemo(() => featuredResources.at(0) ?? null, [featuredResources]);
@@ -74,7 +132,7 @@ const ResourcesPageComponent = () => {
     }
 
     return sortResources(dataset, sortOption);
-  }, [activeCategory, searchQuery, sortOption]);
+  }, [resources, activeCategory, searchQuery, sortOption]);
 
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white">
@@ -210,40 +268,52 @@ const ResourcesPageComponent = () => {
             </div>
           </motion.div>
 
-          <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            <AnimatePresence mode="sync">
-              {filteredResources.length === 0 ? (
-                <motion.div
-                  key="empty-state"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  className="col-span-full rounded-3xl border border-slate-800 bg-slate-900/70 p-10 text-center text-slate-300 shadow-xl shadow-slate-950/40"
-                >
-                  No resources matched your filters. Try adjusting the category, search, or sort
-                  options to discover more tools.
-                </motion.div>
-              ) : (
-                filteredResources.map((resource, index) => (
+          {loading ? (
+            <div className="flex items-center justify-center py-16">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                className="w-12 h-12 border-4 border-white/20 border-t-white rounded-full"
+              />
+            </div>
+          ) : (
+            <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <AnimatePresence mode="sync">
+                {filteredResources.length === 0 ? (
                   <motion.div
-                    key={resource.id}
-                    layout
-                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                    transition={{ 
-                      duration: 0.4,
-                      delay: index * 0.05,
-                      type: "spring",
-                      stiffness: 150
-                    }}
+                    key="empty-state"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    className="col-span-full rounded-3xl border border-slate-800 bg-slate-900/70 p-10 text-center text-slate-300 shadow-xl shadow-slate-950/40"
                   >
-                    <ResourceCard resource={resource} />
+                    {resources.length === 0 
+                      ? 'No resources available. Check back later for new resources!'
+                      : 'No resources matched your filters. Try adjusting the category, search, or sort options to discover more tools.'
+                    }
                   </motion.div>
-                ))
-              )}
-            </AnimatePresence>
-          </motion.div>
+                ) : (
+                  filteredResources.map((resource, index) => (
+                    <motion.div
+                      key={resource.id || resource._id}
+                      layout
+                      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                      transition={{ 
+                        duration: 0.4,
+                        delay: index * 0.05,
+                        type: "spring",
+                        stiffness: 150
+                      }}
+                    >
+                      <ResourceCard resource={resource} />
+                    </motion.div>
+                  ))
+                )}
+              </AnimatePresence>
+            </motion.div>
+          )}
         </section>
       </main>
       <Footer />

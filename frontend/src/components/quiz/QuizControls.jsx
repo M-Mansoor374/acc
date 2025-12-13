@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import { memo } from 'react';
 import PropTypes from 'prop-types';
 
 const buttonBaseClasses =
@@ -40,5 +40,3 @@ QuizControlsComponent.propTypes = {
 };
 
 export const QuizControls = memo(QuizControlsComponent);
-
-

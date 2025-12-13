@@ -1,25 +1,29 @@
-import express from 'express';
-import {
-  signup,
-  login,
-  forgotPassword,
-  resetPassword,
-  getMe,
-  updateProfile,
-} from '../controllers/authController.js';
-import { authMiddleware } from '../middleware/authMiddleware.js';
+const express = require('express');
+const { registerUser, loginUser, getCurrentUser } = require('../controllers/authController');
+const { protect } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-// Public routes
-router.post('/signup', signup);
-router.post('/login', login);
-router.post('/forgot-password', forgotPassword);
-router.post('/reset-password', resetPassword);
+/**
+ * @route   POST /api/auth/signup
+ * @desc    Register a new user
+ * @access  Public
+ */
+router.post('/signup', registerUser);
 
-// Protected routes (require authentication)
-router.get('/me', authMiddleware, getMe);
-router.put('/update-profile', authMiddleware, updateProfile);
+/**
+ * @route   POST /api/auth/login
+ * @desc    Login user
+ * @access  Public
+ */
+router.post('/login', loginUser);
 
-export default router;
+/**
+ * @route   GET /api/auth/me
+ * @desc    Get current user
+ * @access  Private
+ */
+router.get('/me', protect, getCurrentUser);
+
+module.exports = router;
 

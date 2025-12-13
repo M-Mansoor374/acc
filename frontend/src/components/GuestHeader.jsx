@@ -1,12 +1,11 @@
-import React, { memo, useCallback, useEffect, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { HiMenu, HiOutlineUserAdd, HiX, HiOutlineSun, HiOutlineMoon } from 'react-icons/hi';
+import { HiMenu, HiOutlineUserAdd, HiX } from 'react-icons/hi';
 
 const guestNavLinks = [
   { id: 'home', label: 'Home', path: '/', hash: null },
   { id: 'features', label: 'Features / Explore', path: '/', hash: '#features' },
-  { id: 'resources', label: 'Resources', path: '/resources', hash: null },
   { id: 'about', label: 'About', path: '/', hash: '#about' },
   { id: 'support', label: 'Contact / Support', path: '/', hash: '#support' },
 ];
@@ -21,7 +20,6 @@ const GuestHeaderComponent = () => {
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [theme, setTheme] = useState('light');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,31 +30,6 @@ const GuestHeaderComponent = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Initialize theme from localStorage
-  useEffect(() => {
-    const storedTheme = localStorage.getItem('acceptopia-theme');
-    if (storedTheme === 'dark') {
-      setTheme('dark');
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, []);
-
-  // Update theme when it changes
-  useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('acceptopia-theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('acceptopia-theme', 'light');
-    }
-  }, [theme]);
-
-  const handleThemeToggle = useCallback(() => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  }, []);
 
   // Handle hash scrolling when navigating to homepage with hash
   useEffect(() => {
@@ -76,7 +49,6 @@ const GuestHeaderComponent = () => {
       return 'Home';
     }
     if (pathname === '/features' || hash === '#features') return 'Features / Explore';
-    if (pathname === '/resources' || hash === '#resources') return 'Resources';
     if (hash === '#about') return 'About';
     if (hash === '#support') return 'Contact / Support';
     if (pathname === '/portal') return 'Login';
@@ -225,22 +197,6 @@ const GuestHeaderComponent = () => {
           </div>
 
           <div className="flex flex-none items-center gap-2 sm:gap-3 pl-1 sm:pl-2 md:pl-4">
-            {/* Theme Toggle Button - Hidden on mobile, visible from sm+ */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleThemeToggle}
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-sky-100/60 bg-white/80 px-2.5 sm:px-3 md:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-slate-500 shadow-sm shadow-sky-200/60 transition-colors duration-200 hover:bg-white h-9 w-9 sm:h-auto sm:w-auto flex-shrink-0 z-10"
-              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-            >
-              {theme === 'light' ? (
-                <HiOutlineMoon className="h-4 w-4 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-sky-500" />
-              ) : (
-                <HiOutlineSun className="h-4 w-4 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4 text-amber-400" />
-              )}
-              <span className="hidden xl:inline">{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
-            </motion.button>
-
             {/* Portal Button - Hidden on mobile, visible from sm+ */}
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -368,29 +324,12 @@ const GuestHeaderComponent = () => {
                         <span className={`h-2.5 w-2.5 rounded-full ${activeLink === 'Features / Explore' ? 'bg-sky-500' : 'bg-sky-100'}`} />
                       </motion.button>
 
-                      {/* Resources */}
-                      <Link to="/resources" onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                        <motion.button
-                          initial={{ opacity: 0, x: 24 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.15 }}
-                          className={`w-full flex items-center justify-between gap-2 px-4 py-4 rounded-xl text-base font-semibold transition-colors duration-150 border-2 ${
-                            activeLink === 'Resources' 
-                              ? 'bg-sky-50 text-sky-700 border-sky-300 shadow-md' 
-                              : 'bg-white text-slate-700 border-sky-200 hover:bg-sky-50 hover:text-sky-600 hover:border-sky-300'
-                          }`}
-                        >
-                          <span>Resources</span>
-                          <span className={`h-2.5 w-2.5 rounded-full ${activeLink === 'Resources' ? 'bg-sky-500' : 'bg-sky-100'}`} />
-                        </motion.button>
-                      </Link>
-
                       {/* About */}
                       <motion.button
                         initial={{ opacity: 0, x: 24 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.2 }}
-                        onClick={() => handleLinkClick(guestNavLinks[3])}
+                        transition={{ delay: 0.15 }}
+                        onClick={() => handleLinkClick(guestNavLinks[2])}
                         className={`w-full flex items-center justify-between gap-2 px-4 py-4 rounded-xl text-base font-semibold transition-colors duration-150 border-2 ${
                           activeLink === 'About' 
                             ? 'bg-sky-50 text-sky-700 border-sky-300 shadow-md' 
@@ -406,7 +345,7 @@ const GuestHeaderComponent = () => {
                         <motion.button
                           initial={{ opacity: 0, x: 24 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.25 }}
+                          transition={{ delay: 0.2 }}
                           className={`w-full flex items-center justify-between gap-2 px-4 py-4 rounded-xl text-base font-semibold transition-colors duration-150 border-2 ${
                             activeLink === 'Login' 
                               ? 'bg-sky-50 text-sky-700 border-sky-300 shadow-md' 
@@ -423,7 +362,7 @@ const GuestHeaderComponent = () => {
                         <motion.button
                           initial={{ opacity: 0, x: 24 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.3 }}
+                          transition={{ delay: 0.25 }}
                           className={`w-full flex items-center justify-between gap-2 px-4 py-4 rounded-xl text-base font-semibold transition-colors duration-150 border-2 ${
                             activeLink === 'Sign Up' 
                               ? 'bg-sky-50 text-sky-700 border-sky-300 shadow-md' 

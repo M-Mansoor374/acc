@@ -1,46 +1,80 @@
-import express from 'express';
-import dotenv from 'dotenv';
-import cors from 'cors';
-import connectDB from './config/db.js';
-import authRoutes from './routes/authRoutes.js';
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const dotenv = require('dotenv');
+const path = require('path');
+const authRoutes = require('./routes/authRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const quizRoutes = require('./routes/quizRoutes');
+const simulationRoutes = require('./routes/simulationRoutes');
+const resourceRoutes = require('./routes/resourceRoutes');
+const rewardRoutes = require('./routes/rewardRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
 
 // Load environment variables
 dotenv.config();
 
-// Connect to MongoDB
-connectDB();
-
 // Initialize Express app
 const app = express();
 
-// Middleware
-app.use(express.json()); // Parse JSON bodies
-app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
+// Middleware - CORS Configuration
+const corsOptions = {
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+    
+    // Allow localhost origins (common development ports)
+    const allowedOrigins = [
+      'http://localhost:5173',
+      'http://localhost:5174',
+      'http://localhost:3000',
+      'http://127.0.0.1:5173',
+      'http://127.0.0.1:5174',
+      'http://127.0.0.1:3000',
+    ];
+    
+    if (allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV === 'development') {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
 
-// CORS Configuration
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
-    credentials: true,
-  })
-);
+app.use(cors(corsOptions));
+
+// Stripe webhook route needs raw body for signature verification
+// Must be before express.json() middleware
+app.use('/api/payments/webhook', express.raw({ type: 'application/json' }));
+
+// JSON and URL-encoded body parsers for all other routes
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Serve static files (uploaded images)
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/profile', profileRoutes);
+app.use('/api/quiz', quizRoutes);
+app.use('/api/simulations', simulationRoutes);
+app.use('/api/resources', resourceRoutes);
+app.use('/api/rewards', rewardRoutes);
+app.use('/api/payments', paymentRoutes);
 
 // Health check route
-app.get('/', (req, res) => {
+app.get('/health', (req, res) => {
   res.status(200).json({
     success: true,
-    message: 'Acceptopia API is running successfully! 🚀',
-    version: '1.0.0',
-    endpoints: {
-      auth: '/api/auth',
-    },
+    message: 'Server is running',
   });
 });
 
-// 404 Handler
+// 404 handler
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -48,28 +82,33 @@ app.use((req, res) => {
   });
 });
 
-// Global Error Handler
+// Error handling middleware
 app.use((err, req, res, next) => {
-  console.error('Server Error:', err.stack);
-  res.status(err.statusCode || 500).json({
+  console.error(err.stack);
+  res.status(500).json({
     success: false,
-    message: err.message || 'Internal Server Error',
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    message: 'Internal server error',
   });
 });
 
-// Start server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`🚀 Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
-  console.log(`📍 API available at http://localhost:${PORT}`);
-  console.log(`📧 Email service configured: ${process.env.EMAIL_USER ? '✅' : '❌'}`);
-});
+// MongoDB Connection
+const PORT = process.env.PORT || 5001;
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/mern-auth';
 
-// Handle unhandled promise rejections
-process.on('unhandledRejection', (err) => {
-  console.error('Unhandled Promise Rejection:', err);
-  // Close server & exit process
-  process.exit(1);
-});
+mongoose
+  .connect(MONGODB_URI)
+  .then(() => {
+    console.log('✅ MongoDB connected successfully');
+    // Start server after DB connection - bind to 0.0.0.0 to accept connections from any interface
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🚀 Server is running on port ${PORT}`);
+      console.log(`📡 Server accessible at http://localhost:${PORT}`);
+      console.log(`🌐 CORS enabled for frontend origins`);
+    });
+  })
+  .catch((error) => {
+    console.error('❌ MongoDB connection error:', error);
+    console.error('💡 Make sure MongoDB is running: mongod or start MongoDB service');
+    process.exit(1);
+  });
 
